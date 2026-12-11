@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="910" viewBox="0 0 1280 910" font-family="DM Sans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5A6470"/>
+    </marker>
+    <style>
+      .box { fill: #FFFFFF; stroke: #D6D2CC; stroke-width: 1.5; }
+      .key { fill: #1B3139; }
+      .mod { fill: #24434D; stroke: #36565F; stroke-width: 1; }
+      .accent { fill: #FFF1EE; stroke: #FF3621; stroke-width: 1.5; }
+      .uc { fill: #EEF5F1; stroke: #2E7D5B; stroke-width: 1.5; }
+      .t { font-size: 17px; font-weight: 700; fill: #1B3139; }
+      .tw { font-size: 17px; font-weight: 700; fill: #FFFFFF; }
+      .s { font-size: 13px; fill: #4A5560; }
+      .sw { font-size: 13px; fill: #D9E1E5; }
+      .mw { font-family: "DM Mono", Menlo, Consolas, monospace; font-size: 14px; font-weight: 500; fill: #FFFFFF; }
+      .lab { font-size: 12px; fill: #5A6470; }
+      .cap { font-size: 12px; letter-spacing: .12em; fill: #FF3621; font-weight: 700; }
+      .ln { stroke: #5A6470; stroke-width: 1.6; fill: none; marker-end: url(#a); }
+      .dash { stroke: #5A6470; stroke-width: 1.4; fill: none; stroke-dasharray: 5 4; marker-end: url(#a); }
+    </style>
+  </defs>
+  <rect width="1280" height="910" fill="#F9F7F4"/>
+
+  <text x="40" y="44" class="cap">CITIZENOPS APP · WHAT RUNS INSIDE THE APP AND WHAT IT CALLS</text>
+
+  <!-- browser -->
+  <rect x="40" y="72" width="560" height="140" rx="14" class="box"/>
+  <text x="60" y="104" class="t">Browser</text>
+  <text x="60" y="128" class="s">React 18 and htm from vendor/, no build step, one app.js with hash routes</text>
+  <text x="60" y="158" class="s">My assets, Check in dev, Fix with AI</text>
+  <text x="60" y="178" class="s">Promotion page</text>
+  <text x="60" y="198" class="s">Approvals (tech lead)</text>
+  <text x="340" y="158" class="s">Certified assets</text>
+  <text x="340" y="178" class="s">Deploys</text>
+  <text x="340" y="198" class="s">Governance rules · Pipeline</text>
+
+  <!-- sign-in -->
+  <rect x="640" y="72" width="600" height="140" rx="14" class="accent"/>
+  <text x="660" y="104" class="t">Sign-in, identity and roles</text>
+  <text x="660" y="128" class="s">Databricks Apps forwards the user's email and token (on-behalf-of)</text>
+  <text x="660" y="148" class="s">User token: list and export dev assets, apply or undo an AI fix</text>
+  <text x="660" y="168" class="s">App service principal: fallback, state tables, job runs, LLM calls</text>
+  <text x="660" y="188" class="s">Role from the login or workspace groups · View as only in demo mode</text>
+
+  <!-- app -->
+  <rect x="40" y="262" width="560" height="440" rx="14" class="key"/>
+  <text x="62" y="296" class="tw">CitizenOps app</text>
+  <text x="62" y="318" class="sw">Databricks Apps · Python standard library HTTP server · src/app/server</text>
+
+  <rect x="60" y="336" width="520" height="60" rx="10" class="mod"/>
+  <text x="78" y="360" class="mw">main.py</text>
+  <text x="78" y="381" class="sw">serves the web files and the JSON routes under /api, checks roles</text>
+
+  <rect x="60" y="408" width="520" height="60" rx="10" class="mod"/>
+  <text x="78" y="432" class="mw">pipeline.py</text>
+  <text x="78" y="453" class="sw">promotion flow, Check in dev, AI fix, waits for each stage result</text>
+
+  <rect x="60" y="480" width="520" height="60" rx="10" class="mod"/>
+  <text x="78" y="504" class="mw">store.py</text>
+  <text x="78" y="525" class="sw">promotions in memory, written to Delta every 1.5 s, short caches</text>
+
+  <rect x="60" y="552" width="520" height="60" rx="10" class="mod"/>
+  <text x="78" y="576" class="mw">gitclient.py · roles.py · config.py</text>
+  <text x="78" y="597" class="sw">GitHub REST client · who may approve · settings and env vars</text>
+
+  <rect x="60" y="624" width="520" height="60" rx="10" class="mod"/>
+  <text x="78" y="648" class="mw">citizenops/</text>
+  <text x="190" y="648" class="sw">core shared with the job and CI</text>
+  <text x="78" y="669" class="sw">asset adapters · rules and gate · AI fix · state · bundle · SQL · i18n</text>
+
+  <!-- services -->
+  <rect x="680" y="262" width="560" height="110" rx="14" class="uc"/>
+  <text x="700" y="294" class="t">SQL warehouse and Unity Catalog</text>
+  <text x="700" y="318" class="s">Statement Execution API, the same from the app, the job and CI</text>
+  <text x="700" y="338" class="s">Dev schema: list and export metric views, apply an AI fix</text>
+  <text x="700" y="358" class="s">State schema: promotions, stage_runs, deployments, registry, rules, kv</text>
+
+  <rect x="680" y="392" width="560" height="90" rx="14" class="box"/>
+  <text x="700" y="424" class="t">LLM serving endpoint</text>
+  <text x="700" y="448" class="s">Fix with AI: corrected YAML, re-checked on a scratch copy</text>
+  <text x="700" y="468" class="s">Plain-language rules: ai_query on the SQL warehouse</text>
+
+  <rect x="680" y="502" width="560" height="90" rx="14" class="box"/>
+  <text x="700" y="534" class="t">Workspace REST APIs</text>
+  <text x="700" y="558" class="s">Genie spaces and AI/BI dashboards in the dev folder: list, export</text>
+  <text x="700" y="578" class="s">Jobs: run_now on CitizenOps · promote with the commit sha</text>
+
+  <rect x="680" y="612" width="560" height="90" rx="14" class="box"/>
+  <text x="700" y="644" class="t">GitHub asset repo</text>
+  <text x="700" y="668" class="s">Commit with the analyst as author, or a branch and pull request</text>
+  <text x="700" y="688" class="s">Merge on approval, a Git tag per version, workflow run status</text>
+
+  <!-- configuration -->
+  <rect x="40" y="752" width="560" height="130" rx="14" class="box"/>
+  <text x="60" y="784" class="t">Configuration</text>
+  <text x="60" y="808" class="s">citizenops.yml: company, environments, source schemas, roles,</text>
+  <text x="60" y="828" class="s">LLM, language and Git repo; the job and CI read the same settings</text>
+  <text x="60" y="848" class="s">App resources in databricks.yml become environment variables:</text>
+  <text x="60" y="868" class="s">SQL warehouse, LLM endpoint, promotion job and GitHub token secret</text>
+
+  <!-- stage runner -->
+  <rect x="680" y="752" width="560" height="130" rx="14" class="accent"/>
+  <text x="700" y="784" class="t">Stage runner: Databricks job or CI</text>
+  <text x="700" y="808" class="s">python -m citizenops promote: reads the asset files at the commit,</text>
+  <text x="700" y="828" class="s">deploys with bundles (SQL for metric views), runs the gate</text>
+  <text x="700" y="848" class="s">Production: SET TAG on the metric view, entity tag assignments</text>
+  <text x="700" y="868" class="s">on the Genie space and the dashboard · every stage writes stage_runs</text>
+
+  <!-- arrows -->
+  <path d="M320 212 V258" class="ln"/>
+  <text x="330" y="241" class="lab">/api/* · JSON</text>
+  <path d="M720 212 L606 258" class="ln"/>
+  <path d="M600 317 H676" class="ln"/>
+  <path d="M600 437 H676" class="ln"/>
+  <path d="M600 547 H676" class="ln"/>
+  <path d="M600 657 H676" class="ln"/>
+  <text x="612" y="309" class="lab">SQL</text>
+  <text x="612" y="429" class="lab">chat</text>
+  <text x="612" y="539" class="lab">REST</text>
+  <text x="612" y="649" class="lab">REST</text>
+  <path d="M320 752 V706" class="dash"/>
+  <text x="330" y="734" class="lab">read at start</text>
+  <path d="M570 702 L676 792" class="ln"/>
+  <text x="632" y="738" class="lab">run_now · Databricks Jobs</text>
+  <path d="M1100 702 V748" class="ln"/>
+  <text x="1090" y="732" class="lab" text-anchor="end">pull request, merge · GitHub Actions</text>
+  <path d="M1240 817 H1262 V300 H1244" class="dash"/>
+</svg>
