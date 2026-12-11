@@ -7,16 +7,35 @@ tags it in production. The author never touches Git or YAML. In the demo, a metr
 including one for personal data, gets an AI fix, passes 11 of 11 rules and is certified in Unity Catalog 3 min 48 s
 after its first check.
 
+## The business problem
+
 Business teams can create a Genie space or a dashboard in minutes, but most companies need those assets versioned,
-tested and approved before everyone uses them. Bundles, Git folders and CI pipelines solve that for engineers; the
-business author either waits for one or edits production directly. CitizenOps puts the engineering path behind a
-button and keeps IT in control of what reaches production:
+tested and approved before everyone uses them. Bundles, Git folders and CI pipelines solve that for engineers, not
+for the business author. Without a path to production, the author waits for an engineer, edits production directly,
+or leaves the asset where it is: drafts, copies and test versions pile up next to the official one, and nobody can
+tell which one to trust.
+
+Genie One makes the cost visible. It answers business questions from the Genie spaces, dashboards and metric views
+that each person can access, so a draft or a stale copy can become the source of an answer. The Databricks
+documentation recommends certifying the assets an organization trusts and restricting access to experimental ones to
+keep them out of answers ([Genie Ontology](https://docs.databricks.com/aws/en/genie/genie-ontology/),
+[Flag data as certified or deprecated](https://docs.databricks.com/aws/en/data-governance/unity-catalog/certify-deprecate-data)).
+Business authors need a governed path from their draft to that official version.
+
+CitizenOps puts the engineering path behind a button and keeps IT in control of what reaches production. Each asset
+goes through six steps: check in dev, fix with AI, Git and staging, tech lead approval, certified in production, and
+Genie One ready.
 
 - **For the business author.** Check the asset in dev against the same rules as staging, fix a failing metric view
   with AI (re-checked on a scratch copy before it touches dev), and send it to production.
 - **For the tech lead and IT.** Every version is a commit with the author's name, every stage runs on the CI the
   company already uses (Databricks Jobs, GitHub Actions, Azure DevOps or Jenkins), approval happens in the app, and
   production gets certification, owner, approver and version tags.
+- **For Genie One.** "Genie One ready" means that only the approved version, in production, is shared with
+  consumers. The rules check that metric views and Genie spaces are described, that every metric view field has
+  synonyms, and that every source is certified or already in production. Metric views also get the
+  `system.certification_status` tag, which Genie One uses to prioritize the assets an organization vouches for. The
+  demo stops at certification in Unity Catalog; it doesn't show Genie One.
 
 Everything in the demo is fictional: BricksStore is a made-up retailer and the data is synthetic.
 
@@ -161,6 +180,8 @@ deployed app and assembled with ffmpeg, with the scenes cut to the narration.
 - Hackathon prototype (Databricks Q4 2026 hackathon), not used in a production environment.
 - One workspace per installation; environments are catalogs, schemas and folders in that workspace.
 - Dashboards are exported with the app's service principal, so the app needs edit access to the dev folder.
+- Only metric views get the `system.certification_status` tag. Genie spaces and dashboards are shared with consumers
+  and listed in the app's certified catalog, without the tag.
 - The AI fix covers metric views; Genie benchmarks take minutes, so the accuracy rule is off by default.
 - The Azure DevOps and Jenkins pipelines are untested examples.
 - `src/citizenops/iq_scan/` is under the DB License of its source repository
