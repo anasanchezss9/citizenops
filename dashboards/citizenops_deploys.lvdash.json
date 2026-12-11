@@ -1,0 +1,517 @@
+{
+  "datasets": [
+    {
+      "name": "ds_promotions",
+      "displayName": "Promotions",
+      "queryLines": [
+        "SELECT * FROM vw_promotions"
+      ]
+    },
+    {
+      "name": "ds_runs",
+      "displayName": "Stage runs",
+      "queryLines": [
+        "SELECT * FROM vw_stage_runs"
+      ]
+    },
+    {
+      "name": "ds_failures",
+      "displayName": "Rule failures",
+      "queryLines": [
+        "SELECT * FROM vw_rule_failures WHERE stage = 'staging'"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "filters",
+      "displayName": "Filters",
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "filter_type",
+            "queries": [
+              {
+                "name": "q_ds_promotions",
+                "query": {
+                  "datasetName": "ds_promotions",
+                  "fields": [
+                    {
+                      "name": "asset_type",
+                      "expression": "`asset_type`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "q_ds_runs",
+                "query": {
+                  "datasetName": "ds_runs",
+                  "fields": [
+                    {
+                      "name": "asset_type",
+                      "expression": "`asset_type`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "q_ds_failures",
+                "query": {
+                  "datasetName": "ds_failures",
+                  "fields": [
+                    {
+                      "name": "asset_type",
+                      "expression": "`asset_type`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "asset_type",
+                    "displayName": "Asset type",
+                    "queryName": "q_ds_promotions"
+                  },
+                  {
+                    "fieldName": "asset_type",
+                    "displayName": "Asset type",
+                    "queryName": "q_ds_runs"
+                  },
+                  {
+                    "fieldName": "asset_type",
+                    "displayName": "Asset type",
+                    "queryName": "q_ds_failures"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Asset type"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "deploys",
+      "displayName": "Deploys",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layout": [
+        {
+          "widget": {
+            "name": "kpi_certified",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_promotions",
+                  "fields": [
+                    {
+                      "name": "sum(is_certified)",
+                      "expression": "SUM(`is_certified`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(is_certified)",
+                  "displayName": "Certified versions"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Certified versions"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_lead",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_promotions",
+                  "fields": [
+                    {
+                      "name": "median(lead_time_minutes)",
+                      "expression": "MEDIAN(`lead_time_minutes`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "median(lead_time_minutes)",
+                  "displayName": "Median minutes from send to certified",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Median minutes from send to certified"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 0,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_first_pass",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_promotions",
+                  "fields": [
+                    {
+                      "name": "avg(first_pass)",
+                      "expression": "AVG(`first_pass`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg(first_pass)",
+                  "displayName": "Passed staging on the first attempt",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Passed staging on the first attempt"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_rules",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_failures",
+                  "fields": [
+                    {
+                      "name": "rule",
+                      "expression": "`rule`"
+                    },
+                    {
+                      "name": "count(rule)",
+                      "expression": "COUNT(`rule`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "count(rule)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Failures"
+                },
+                "y": {
+                  "fieldName": "rule",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Rule"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Rules that block most often in staging"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_orch",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_runs",
+                  "fields": [
+                    {
+                      "name": "orchestrator",
+                      "expression": "`orchestrator`"
+                    },
+                    {
+                      "name": "count(stage)",
+                      "expression": "COUNT(`stage`)"
+                    },
+                    {
+                      "name": "status",
+                      "expression": "`status`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "orchestrator",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Orchestrator"
+                },
+                "y": {
+                  "fieldName": "count(stage)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Stage runs"
+                },
+                "color": {
+                  "fieldName": "status",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Result"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Stage runs by orchestrator and result"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 3,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_day",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_promotions",
+                  "fields": [
+                    {
+                      "name": "sent_date",
+                      "expression": "`sent_date`"
+                    },
+                    {
+                      "name": "count(promotion_id)",
+                      "expression": "COUNT(`promotion_id`)"
+                    },
+                    {
+                      "name": "status",
+                      "expression": "`status`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sent_date",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Sent on"
+                },
+                "y": {
+                  "fieldName": "count(promotion_id)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Promotions"
+                },
+                "color": {
+                  "fieldName": "status",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Status"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Promotions by day and status"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_area",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_promotions",
+                  "fields": [
+                    {
+                      "name": "area",
+                      "expression": "`area`"
+                    },
+                    {
+                      "name": "count(promotion_id)",
+                      "expression": "COUNT(`promotion_id`)"
+                    },
+                    {
+                      "name": "asset_type",
+                      "expression": "`asset_type`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "area",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Business area"
+                },
+                "y": {
+                  "fieldName": "count(promotion_id)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Promotions"
+                },
+                "color": {
+                  "fieldName": "asset_type",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Asset type"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Promotions by business area and asset type"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 6,
+            "height": 5
+          }
+        }
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "visualizationColors": [
+        "#FF3621",
+        "#1B3139",
+        "#618794",
+        "#FFAB00",
+        "#00A972",
+        "#98102A"
+      ],
+      "widgetHeaderAlignment": "LEFT"
+    }
+  }
+}

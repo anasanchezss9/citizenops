@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" font-family="DM Sans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5A6470"/>
+    </marker>
+    <style>
+      .box { fill: #FFFFFF; stroke: #D6D2CC; stroke-width: 1.5; }
+      .key { fill: #1B3139; }
+      .accent { fill: #FFF1EE; stroke: #FF3621; stroke-width: 1.5; }
+      .uc { fill: #EEF5F1; stroke: #2E7D5B; stroke-width: 1.5; }
+      .t { font-size: 17px; font-weight: 700; fill: #1B3139; }
+      .tw { font-size: 17px; font-weight: 700; fill: #FFFFFF; }
+      .s { font-size: 13px; fill: #4A5560; }
+      .sw { font-size: 13px; fill: #D9E1E5; }
+      .lab { font-size: 12px; fill: #5A6470; }
+      .cap { font-size: 12px; letter-spacing: .12em; fill: #FF3621; font-weight: 700; }
+      .ln { stroke: #5A6470; stroke-width: 1.6; fill: none; marker-end: url(#a); }
+      .dash { stroke: #5A6470; stroke-width: 1.4; fill: none; stroke-dasharray: 5 4; marker-end: url(#a); }
+    </style>
+  </defs>
+  <rect width="1280" height="640" fill="#F9F7F4"/>
+
+  <text x="40" y="44" class="cap">CITIZENOPS · ONE PATH TO PRODUCTION FOR BUSINESS-BUILT ASSETS</text>
+
+  <!-- business user -->
+  <rect x="40" y="96" width="170" height="118" rx="14" class="box"/>
+  <text x="60" y="128" class="t">Business analyst</text>
+  <text x="60" y="152" class="s">builds a metric view,</text>
+  <text x="60" y="170" class="s">Genie space or AI/BI</text>
+  <text x="60" y="188" class="s">dashboard in dev</text>
+
+  <!-- app -->
+  <rect x="250" y="80" width="300" height="200" rx="14" class="key"/>
+  <text x="272" y="114" class="tw">CitizenOps app</text>
+  <text x="272" y="136" class="sw">Databricks Apps · user's own identity</text>
+  <text x="272" y="170" class="sw">1  Check in dev: the staging rules on the</text>
+  <text x="290" y="188" class="sw">dev definition, no deploy, no commit</text>
+  <text x="272" y="214" class="sw">2  Fix with AI: corrected YAML, re-checked</text>
+  <text x="290" y="232" class="sw">on a scratch copy, diff, apply or undo</text>
+  <text x="272" y="258" class="sw">3  Send to production: one button</text>
+
+  <!-- repo -->
+  <rect x="600" y="96" width="200" height="118" rx="14" class="box"/>
+  <text x="620" y="128" class="t">Asset repo (Git)</text>
+  <text x="620" y="152" class="s">one folder per asset,</text>
+  <text x="620" y="170" class="s">standard bundles; commit</text>
+  <text x="620" y="188" class="s">authored by the analyst</text>
+
+  <!-- orchestrator -->
+  <rect x="850" y="80" width="390" height="150" rx="14" class="box"/>
+  <text x="872" y="112" class="t">Orchestrator (pick one in the app)</text>
+  <text x="872" y="138" class="s">Databricks Jobs: commit to main, job at that sha</text>
+  <text x="872" y="160" class="s">GitHub Actions: pull request, workflows comment</text>
+  <text x="872" y="182" class="s">Azure DevOps or Jenkins: same command</text>
+  <text x="872" y="208" class="lab">python -m citizenops promote --from-commit HEAD</text>
+
+  <!-- staging -->
+  <rect x="850" y="300" width="390" height="120" rx="14" class="accent"/>
+  <text x="872" y="332" class="t">4  Staging gate</text>
+  <text x="872" y="356" class="s">bundle deploy to staging (SQL for metric views),</text>
+  <text x="872" y="374" class="s">governance rules per asset type, plain-language</text>
+  <text x="872" y="392" class="s">rules checked by an LLM, Genie IQ Scan score</text>
+
+  <!-- tech lead -->
+  <rect x="600" y="316" width="200" height="88" rx="14" class="box"/>
+  <text x="620" y="346" class="t">5  Tech lead</text>
+  <text x="620" y="370" class="s">reviews rules and diff,</text>
+  <text x="620" y="388" class="s">approves in the app</text>
+
+  <!-- production -->
+  <rect x="250" y="316" width="300" height="104" rx="14" class="accent"/>
+  <text x="272" y="348" class="t">6  Production</text>
+  <text x="272" y="372" class="s">publish the approved commit, certify it</text>
+  <text x="272" y="390" class="s">in Unity Catalog, owner, approver and</text>
+  <text x="272" y="408" class="s">version tags, Git tag per version</text>
+
+  <!-- state -->
+  <rect x="250" y="480" width="550" height="116" rx="14" class="uc"/>
+  <text x="272" y="512" class="t">State in Unity Catalog (one schema)</text>
+  <text x="272" y="536" class="s">promotions · stage_runs · deployments · registry · rules · kv</text>
+  <text x="272" y="556" class="s">every orchestrator writes the same stage result; the app only waits for it</text>
+  <text x="272" y="576" class="s">views vw_promotions, vw_stage_runs, vw_rule_failures</text>
+
+  <!-- deploys -->
+  <rect x="850" y="480" width="390" height="116" rx="14" class="box"/>
+  <text x="872" y="512" class="t">Deploys (AI/BI dashboard + app page)</text>
+  <text x="872" y="536" class="s">certified versions, time from send to certified,</text>
+  <text x="872" y="556" class="s">first-pass rate in staging, rules that block</text>
+  <text x="872" y="576" class="s">most often</text>
+
+  <!-- side services -->
+  <rect x="40" y="300" width="170" height="120" rx="14" class="box"/>
+  <text x="60" y="332" class="t">Shared services</text>
+  <text x="60" y="356" class="s">LLM endpoint (fix,</text>
+  <text x="60" y="374" class="s">AI rules) · SQL</text>
+  <text x="60" y="392" class="s">warehouse · bundles</text>
+
+  <rect x="40" y="480" width="170" height="116" rx="14" class="box"/>
+  <text x="60" y="512" class="t">citizenops.yml</text>
+  <text x="60" y="536" class="s">company, catalogs,</text>
+  <text x="60" y="554" class="s">schemas, folders, roles,</text>
+  <text x="60" y="572" class="s">rules, language, repo</text>
+
+  <!-- arrows -->
+  <path d="M210 155 H246" class="ln"/>
+  <path d="M550 155 H596" class="ln"/>
+  <path d="M800 155 H846" class="ln"/>
+  <path d="M1045 230 V296" class="ln"/>
+  <path d="M850 360 H804" class="ln"/>
+  <path d="M600 360 H554" class="ln"/>
+  <path d="M400 420 V476" class="dash"/>
+  <path d="M700 404 V476" class="dash"/>
+  <path d="M1000 420 L760 476" class="dash"/>
+  <path d="M800 538 H846" class="ln"/>
+  <path d="M210 330 L296 284" class="dash"/>
+  <path d="M210 380 H246" class="dash"/>
+  <text x="560" y="140" class="lab">commit</text>
+  <text x="1054" y="268" class="lab">stage at that commit</text>
+  <text x="812" y="348" class="lab">result</text>
+  <text x="560" y="348" class="lab">approve</text>
+  <text x="408" y="456" class="lab">every stage writes its result</text>
+</svg>

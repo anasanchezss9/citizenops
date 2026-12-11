@@ -1,0 +1,62 @@
+# Production: runs when CitizenOps merges an approved pull request into main (the merge commit carries the
+# CitizenOps-Promotion and CitizenOps-Asset trailers). Publishes the asset of that commit to production, re-checks what can
+# break between environments, certifies it and records the version for the app.
+name: CitizenOps · production
+
+on:
+  push:
+    branches: [main]
+    # No paths filter: the merge of an unchanged re-send carries no file changes; the trailer check below scopes the job.
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: citizenops-production
+  cancel-in-progress: false
+
+jobs:
+  production:
+    if: contains(github.event.head_commit.message, 'CitizenOps-Promotion:')
+    runs-on: ${{ vars.CITIZENOPS_RUNNER || 'ubuntu-latest' }}
+    # Protect this environment (deployment branch main, production credentials scoped to it).
+    environment: production
+    env:
+      DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+      PYTHONPATH: .citizenops
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install CitizenOps
+        run: |
+          python3 -m venv "$RUNNER_TEMP/citizenops"
+          "$RUNNER_TEMP/citizenops/bin/pip" install -q -r .citizenops/requirements.txt
+          echo "$RUNNER_TEMP/citizenops/bin" >> "$GITHUB_PATH"
+
+      - name: Databricks credentials
+        env:
+          CLIENT_ID: ${{ vars.DATABRICKS_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+          TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+        run: |
+          if [ -n "$CLIENT_SECRET" ]; then
+            { echo "DATABRICKS_CLIENT_ID=$CLIENT_ID"; echo "DATABRICKS_CLIENT_SECRET=$CLIENT_SECRET"; } >> "$GITHUB_ENV"
+          else
+            echo "DATABRICKS_TOKEN=$TOKEN" >> "$GITHUB_ENV"
+          fi
+
+      - name: Publish to production and certify
+        run: |
+          python -m citizenops promote --from-github-event --source . --config citizenops.yml \
+            --orchestrator github_actions --summary-file "$GITHUB_STEP_SUMMARY" --comment-file "$RUNNER_TEMP/citizenops-comment.md"
+
+      - name: Comment the result on the merged pull request
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pr=$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/pulls" --jq '.[0].number' 2>/dev/null || true)
+          if [ -n "$pr" ] && [ -s "$RUNNER_TEMP/citizenops-comment.md" ]; then
+            gh pr comment "$pr" --repo ${{ github.repository }} --body-file "$RUNNER_TEMP/citizenops-comment.md"
+          fi

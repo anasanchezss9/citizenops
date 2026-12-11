@@ -1,0 +1,64 @@
+# Staging: runs on the pull requests that CitizenOps opens when a business user sends an asset to production.
+# Deploys the asset of the pull request to the staging environment, runs the governance rules, records the result
+# for the app and comments it on the pull request. The tech lead approves in CitizenOps, which merges the pull request.
+name: CitizenOps · staging
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    # No paths filter: re-sending an unchanged asset opens a pull request without file changes, and it must still run.
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: citizenops-staging-${{ github.head_ref }}
+  cancel-in-progress: true
+
+jobs:
+  staging:
+    if: startsWith(github.head_ref, 'citizenops/')
+    # The workspace may only accept known IPs: point CITIZENOPS_RUNNER to a self-hosted runner inside the network.
+    runs-on: ${{ vars.CITIZENOPS_RUNNER || 'ubuntu-latest' }}
+    environment: staging
+    env:
+      DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+      PYTHONPATH: .citizenops
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Install CitizenOps
+        run: |
+          python3 -m venv "$RUNNER_TEMP/citizenops"
+          "$RUNNER_TEMP/citizenops/bin/pip" install -q -r .citizenops/requirements.txt
+          echo "$RUNNER_TEMP/citizenops/bin" >> "$GITHUB_PATH"
+
+      - name: Databricks credentials
+        env:
+          CLIENT_ID: ${{ vars.DATABRICKS_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+          TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+        run: |
+          if [ -n "$CLIENT_SECRET" ]; then
+            { echo "DATABRICKS_CLIENT_ID=$CLIENT_ID"; echo "DATABRICKS_CLIENT_SECRET=$CLIENT_SECRET"; } >> "$GITHUB_ENV"
+          else
+            echo "DATABRICKS_TOKEN=$TOKEN" >> "$GITHUB_ENV"
+          fi
+
+      - name: Deploy to staging and run the governance rules
+        run: |
+          python -m citizenops promote --from-github-event --source . --config citizenops.yml \
+            --orchestrator github_actions --summary-file "$GITHUB_STEP_SUMMARY" --comment-file "$RUNNER_TEMP/citizenops-comment.md"
+
+      - name: Comment the result on the pull request
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s "$RUNNER_TEMP/citizenops-comment.md" ]; then
+            gh pr comment ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --body-file "$RUNNER_TEMP/citizenops-comment.md"
+          fi

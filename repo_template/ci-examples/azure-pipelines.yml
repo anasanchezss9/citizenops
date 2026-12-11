@@ -1,0 +1,49 @@
+# CitizenOps on Azure DevOps: the same two stages as the GitHub workflows, with the same command.
+# The pull request opened by CitizenOps runs staging; the merge commit on main (with the CitizenOps trailers) runs prod
+# and certifies. Each run writes its result to the state tables in Unity Catalog, which is what the app shows.
+#
+# Setup: pick "GitHub Actions" as the orchestrator in the app (it opens and merges the pull request), disable the
+# workflows in .github/, and create the variable group "citizenops" with DATABRICKS_HOST, DATABRICKS_CLIENT_ID and the
+# secret DATABRICKS_CLIENT_SECRET of a service principal (one per environment is better: see the README).
+trigger:
+  branches: { include: [main] }
+  paths: { include: [assets/*] }
+
+pr:
+  branches: { include: [main] }
+  paths: { include: [assets/*] }
+
+pool:
+  vmImage: ubuntu-latest        # or a self-hosted agent pool when the workspace only accepts known IPs
+
+variables:
+  - group: citizenops
+
+steps:
+  - checkout: self
+    fetchDepth: 2               # a pull request build is a merge commit; the CitizenOps commit is its second parent
+
+  - task: UsePythonVersion@0
+    inputs: { versionSpec: "3.11" }
+
+  - script: |
+      python -m venv "$(Agent.TempDirectory)/citizenops"
+      "$(Agent.TempDirectory)/citizenops/bin/pip" install -q -r .citizenops/requirements.txt
+    displayName: Install CitizenOps
+
+  - script: |
+      "$(Agent.TempDirectory)/citizenops/bin/python" -m citizenops promote --from-commit HEAD --source . --config citizenops.yml \
+        --orchestrator azure_devops \
+        --run-ref "$(System.CollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)" \
+        --summary-file "$(Agent.TempDirectory)/citizenops.md"
+    displayName: Deploy and run the governance rules
+    env:
+      PYTHONPATH: .citizenops
+      DATABRICKS_HOST: $(DATABRICKS_HOST)
+      DATABRICKS_CLIENT_ID: $(DATABRICKS_CLIENT_ID)
+      DATABRICKS_CLIENT_SECRET: $(DATABRICKS_CLIENT_SECRET)
+
+  - script: |
+      if [ -s "$(Agent.TempDirectory)/citizenops.md" ]; then echo "##vso[task.uploadsummary]$(Agent.TempDirectory)/citizenops.md"; fi
+    displayName: Publish the result
+    condition: always()

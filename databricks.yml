@@ -1,0 +1,121 @@
+# CitizenOps: CI/CD for business-built data products (metric views, Genie spaces, AI/BI dashboards).
+# The app is where business users send assets to production and tech leads approve; the job runs one pipeline
+# stage (staging or prod) at a commit of the asset repo. With the GitHub Actions orchestrator the same stage runs
+# in the workflows of the asset repo instead (repo_template/), and repo_template/ci-examples has Azure DevOps and
+# Jenkins equivalents. Everything specific to a company lives in src/citizenops.yml.
+bundle:
+  name: citizenops
+
+sync:
+  exclude:
+    - "**/__pycache__/**"
+    - ".venv/**"
+    - "tests/**"
+    - "repo_template/**"
+    - "scripts/**"
+
+variables:
+  warehouse_id:
+    description: Serverless SQL warehouse the app, the job and the dashboard use
+  llm_endpoint:
+    default: databricks-claude-opus-4-6
+  app_name:
+    default: citizenops
+  github_secret_scope:
+    default: citizenops
+  github_secret_key:
+    default: github-token
+  orchestrator:
+    description: Default orchestrator for new promotions (jobs or github_actions); a tech lead can switch it in the app
+    default: jobs
+  catalog:
+    description: Catalog of the state schema (same as catalog in src/citizenops.yml)
+  state_schema:
+    description: Schema of the CitizenOps state tables and views (same as state_schema in src/citizenops.yml)
+    default: citizenops
+
+resources:
+  dashboards:
+    deploys:
+      display_name: "CitizenOps · Deploys"
+      file_path: ./dashboards/citizenops_deploys.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      parent_path: /Workspace/Shared/citizenops
+      dataset_catalog: ${var.catalog}
+      dataset_schema: ${var.state_schema}
+      embed_credentials: true
+
+  jobs:
+    citizenops_promote:
+      name: "CitizenOps · promote"
+      description: "Deploys one asset of the asset repo, at a commit, to staging or prod and runs the governance gate."
+      max_concurrent_runs: 10
+      parameters:
+        - { name: promotion_id, default: manual }
+        - { name: asset, default: metric_views/mv_sales }
+        - { name: stage, default: staging }
+        - { name: sha, default: main }
+      tasks:
+        - task_key: promote
+          # A failed gate is an answer, not a transient error: no automatic retries on serverless.
+          max_retries: 0
+          disable_auto_optimization: true
+          spark_python_task:
+            python_file: ./src/jobs/promote_job.py
+            parameters:
+              - "--src"
+              - "${workspace.file_path}/src"
+              - "--promotion-id={{job.parameters.promotion_id}}"
+              - "--asset={{job.parameters.asset}}"
+              - "--stage={{job.parameters.stage}}"
+              - "--sha={{job.parameters.sha}}"
+              - "--run-ref=jobs/{{job.id}}/runs/{{job.run_id}}"
+              - "--github-token-secret=${var.github_secret_scope}/${var.github_secret_key}"
+          environment_key: default
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - databricks-sdk>=0.60.0
+              - pyyaml
+
+  apps:
+    citizenops:
+      name: ${var.app_name}
+      description: "CitizenOps: business users send metric views, Genie spaces and dashboards to production without git."
+      source_code_path: ./src
+      user_api_scopes:
+        - sql
+        - dashboards.genie
+      config:
+        command: ["python", "-m", "app.server.main"]
+        env:
+          - { name: DATABRICKS_WAREHOUSE_ID, value_from: sql-warehouse }
+          - { name: CITIZENOPS_LLM, value_from: llm }
+          - { name: CITIZENOPS_JOB_ID, value_from: job }
+          - { name: GIT_TOKEN, value_from: github-token }
+          - { name: CITIZENOPS_ORCHESTRATOR, value: "${var.orchestrator}" }
+          - { name: CITIZENOPS_DEPLOYS_DASHBOARD_ID, value: "${resources.dashboards.deploys.id}" }
+      resources:
+        - name: sql-warehouse
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE
+        - name: llm
+          serving_endpoint:
+            name: ${var.llm_endpoint}
+            permission: CAN_QUERY
+        - name: job
+          job:
+            id: ${resources.jobs.citizenops_promote.id}
+            permission: CAN_MANAGE_RUN
+        - name: github-token
+          secret:
+            scope: ${var.github_secret_scope}
+            key: ${var.github_secret_key}
+            permission: READ
+
+targets:
+  demo:
+    default: true

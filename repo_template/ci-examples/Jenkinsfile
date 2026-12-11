@@ -1,0 +1,39 @@
+// CitizenOps on Jenkins (multibranch pipeline): the same two stages as the GitHub workflows, with the same command.
+// The pull request opened by CitizenOps runs staging; the merge commit on main (with the CitizenOps trailers) runs prod
+// and certifies. Each run writes its result to the state tables in Unity Catalog, which is what the app shows.
+//
+// Setup: pick "GitHub Actions" as the orchestrator in the app (it opens and merges the pull request), disable the
+// workflows in .github/, and add the credentials below for a service principal (one per environment is better).
+pipeline {
+  agent any   // an agent that can reach the workspace, with Python 3.10+ and git
+
+  environment {
+    DATABRICKS_HOST          = credentials('citizenops-databricks-host')
+    DATABRICKS_CLIENT_ID     = credentials('citizenops-client-id')
+    DATABRICKS_CLIENT_SECRET = credentials('citizenops-client-secret')
+    PYTHONPATH               = '.citizenops'
+  }
+
+  options { disableConcurrentBuilds() }
+
+  stages {
+    stage('Install CitizenOps') {
+      steps {
+        sh 'python3 -m venv .citizenops-venv && .citizenops-venv/bin/pip install -q -r .citizenops/requirements.txt'
+      }
+    }
+    stage('Deploy and run the governance rules') {
+      when { anyOf { changeRequest(); branch 'main' } }
+      steps {
+        sh '''
+          .citizenops-venv/bin/python -m citizenops promote --from-commit HEAD --source . --config citizenops.yml \
+            --orchestrator jenkins --run-ref "$BUILD_URL" --summary-file citizenops.md
+        '''
+      }
+    }
+  }
+
+  post {
+    always { archiveArtifacts artifacts: 'citizenops.md', allowEmptyArchive: true }
+  }
+}

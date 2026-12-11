@@ -1,0 +1,31 @@
+# CitizenOps installation: the same file is read by the app, the Databricks job and the CI workflows of the asset repo.
+company: BricksStore
+language: en                          # language of pull request comments and AI rule verdicts (en, pt, es)
+catalog: your_catalog                 # default catalog: state tables, and environments that don't set their own
+warehouse_id: your_warehouse_id       # the app uses its sql-warehouse resource; the job and CI read this one
+state_schema: citizenops              # promotions, stage runs, deployments, registry, rules
+source_schemas: [bricksstore_us_refined]   # certified source layers assets may read from (schema or catalog.schema)
+consumers_group: account users        # SELECT on certified metric views
+consumers_workspace_group: users      # CAN RUN on certified Genie spaces and dashboards
+llm_endpoint: databricks-claude-opus-4-6
+areas: [Sales, Merchandising, Marketing, Finance, Store Operations]
+
+roles:
+  # Demo: one person plays both roles with the "View as" switch. Real use: false, and the role comes from the login.
+  demo_personas: true
+  tech_leads: [you+techlead@example.com]   # users or workspace groups who approve production
+  admins: [admins]                          # users or workspace groups who edit governance rules
+  personas:
+    analyst: { name: Ana Sanchez, email: you@example.com }
+    tech_lead: { name: Rafael Moura, email: you+techlead@example.com }
+
+git:
+  repo: your-org/citizenops-assets
+  branch: main
+  token_secret: citizenops/github-token
+
+# Each environment may live in its own catalog (catalog: ...); here they share the default catalog.
+environments:
+  dev:     { schema: bricksstore_us_dev,     folder: /Shared/citizenops/dev }
+  staging: { schema: bricksstore_us_staging, folder: /Shared/citizenops/staging, suffix: " [staging]" }
+  prod:    { schema: bricksstore_us_prod,    folder: /Shared/citizenops/prod }
