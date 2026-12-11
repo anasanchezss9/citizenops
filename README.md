@@ -42,6 +42,11 @@ Everything in the demo is fictional: BricksStore is a made-up retailer and the d
 
 ![Check in dev, fix with AI and send to production](docs/media/citizenops-demo.gif)
 
+[![Watch the 90-second pitch](docs/media/citizenops-90s-poster.png)](docs/media/citizenops-90s.mp4)
+
+[Watch the 90-second pitch](docs/media/citizenops-90s.mp4) (narrated, 1 min 24 s): from the check in dev to the
+certified version in production.
+
 ## What the demo shows
 
 | Moment | What happens |
