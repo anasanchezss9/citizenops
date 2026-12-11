@@ -62,7 +62,23 @@ certified version in production.
 
 ## Architecture
 
-![Architecture: app, asset repo, orchestrator, staging gate, tech lead approval, production and state in Unity Catalog](docs/img/architecture.svg)
+![Architecture: the analyst's assets in dev, the CitizenOps app (check, fix with AI, send, tech lead approval), the asset repo, the staging and production stages on Databricks Jobs or GitHub Actions, the certified version that Genie One and consumers use, GenieOps alongside, and the schemas in Unity Catalog](docs/img/architecture.svg)
+
+The numbers in the diagram are the six steps of the demo's closing card:
+
+| Step | Where it runs | What happens |
+|---|---|---|
+| 1 Check in dev | the app, with the analyst's identity | the staging rules run on the dev definition, without deploying or committing |
+| 2 Fix with AI | the app and the LLM endpoint | the LLM proposes a corrected metric view, re-checked on a scratch copy; the analyst applies it to dev |
+| 3 Git and staging | the asset repo, then the stage runner | Send to production commits the asset with the analyst as the author (to `main`, or to a branch with a pull request for GitHub Actions); staging deploys it with bundles (SQL for metric views) and runs the rules of its type, the plain-language rules and, for Genie spaces, the IQ Scan |
+| 4 Tech lead approves | the app | the tech lead reads the gate results and the definition and approves or declines |
+| 5 Certified in production | the stage runner, then the app | production deploys the approved commit, shares it with consumers and sets `system.certification_status` and the owner, approver and version tags; the app adds a Git tag |
+| 6 Genie One ready | Unity Catalog | only the certified version is shared, and it carries the tag Genie One uses to prioritize trusted assets (the demo stops at certification) |
+
+The stage runner is Databricks Jobs or GitHub Actions, picked in the app, and every run writes its result to the
+`stage_runs` table that the app waits for ([Pipeline options](#pipeline-options-databricks-jobs-github-actions-or-any-ci)).
+The schema names in the diagram come from the demo's `citizenops.yml`. GenieOps is drawn dashed because it is a
+separate project: CitizenOps doesn't call it or MLflow.
 
 | Piece | Where it is | What it does |
 |---|---|---|

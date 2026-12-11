@@ -1,122 +1,262 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" font-family="DM Sans, Helvetica, Arial, sans-serif">
-  <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#5A6470"/>
-    </marker>
-    <style>
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="820" viewBox="0 0 1660 820" font-family="DM Sans, Helvetica, Arial, sans-serif" role="img" aria-label="CitizenOps architecture: from the business author in dev, through the app, Git, staging and tech lead approval, to the certified version in production that Genie One and consumers use">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5A6470"/></marker><style>
       .box { fill: #FFFFFF; stroke: #D6D2CC; stroke-width: 1.5; }
       .key { fill: #1B3139; }
-      .accent { fill: #FFF1EE; stroke: #FF3621; stroke-width: 1.5; }
+      .mod { fill: #24434D; stroke: #36565F; stroke-width: 1; }
+      .modhi { fill: #24434D; stroke: #FF3621; stroke-width: 1.6; }
+      .moddash { fill: none; stroke: #5B7882; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .item { fill: #F7F5F1; stroke: #E4DFD8; stroke-width: 1; }
+      .area { fill: #F1EEE9; stroke: #E2DDD5; stroke-width: 1.5; }
+      .stg { fill: #FFFFFF; stroke: #FF3621; stroke-width: 1.6; }
+      .prd { fill: #FFFFFF; stroke: #2E7D5B; stroke-width: 1.8; }
       .uc { fill: #EEF5F1; stroke: #2E7D5B; stroke-width: 1.5; }
-      .t { font-size: 17px; font-weight: 700; fill: #1B3139; }
-      .tw { font-size: 17px; font-weight: 700; fill: #FFFFFF; }
-      .s { font-size: 13px; fill: #4A5560; }
-      .sw { font-size: 13px; fill: #D9E1E5; }
+      .ghost { fill: none; stroke: #8A949C; stroke-width: 1.3; stroke-dasharray: 6 5; }
+      .who { fill: #FABFBA; }
+      .num { fill: #FF3621; }
+      .t { font-size: 15px; font-weight: 700; fill: #1B3139; }
+      .tw { font-size: 15px; font-weight: 700; fill: #FFFFFF; }
+      .h { font-size: 18px; font-weight: 700; fill: #1B3139; }
+      .s { font-size: 12.5px; fill: #4A5560; }
+      .sw { font-size: 12.5px; fill: #D9E1E5; }
       .lab { font-size: 12px; fill: #5A6470; }
+      .note { font-size: 12px; fill: #5A6470; font-style: italic; }
+      .m { font-family: "DM Mono", Menlo, Consolas, monospace; font-size: 11px; fill: #1B3139; }
       .cap { font-size: 12px; letter-spacing: .12em; fill: #FF3621; font-weight: 700; }
-      .ln { stroke: #5A6470; stroke-width: 1.6; fill: none; marker-end: url(#a); }
-      .dash { stroke: #5A6470; stroke-width: 1.4; fill: none; stroke-dasharray: 5 4; marker-end: url(#a); }
-    </style>
-  </defs>
-  <rect width="1280" height="640" fill="#F9F7F4"/>
-
-  <text x="40" y="44" class="cap">CITIZENOPS · ONE PATH TO PRODUCTION FOR BUSINESS-BUILT ASSETS</text>
-
-  <!-- business user -->
-  <rect x="40" y="96" width="170" height="118" rx="14" class="box"/>
-  <text x="60" y="128" class="t">Business analyst</text>
-  <text x="60" y="152" class="s">builds a metric view,</text>
-  <text x="60" y="170" class="s">Genie space or AI/BI</text>
-  <text x="60" y="188" class="s">dashboard in dev</text>
-
-  <!-- app -->
-  <rect x="250" y="80" width="300" height="200" rx="14" class="key"/>
-  <text x="272" y="114" class="tw">CitizenOps app</text>
-  <text x="272" y="136" class="sw">Databricks Apps · user's own identity</text>
-  <text x="272" y="170" class="sw">1  Check in dev: the staging rules on the</text>
-  <text x="290" y="188" class="sw">dev definition, no deploy, no commit</text>
-  <text x="272" y="214" class="sw">2  Fix with AI: corrected YAML, re-checked</text>
-  <text x="290" y="232" class="sw">on a scratch copy, diff, apply or undo</text>
-  <text x="272" y="258" class="sw">3  Send to production: one button</text>
-
-  <!-- repo -->
-  <rect x="600" y="96" width="200" height="118" rx="14" class="box"/>
-  <text x="620" y="128" class="t">Asset repo (Git)</text>
-  <text x="620" y="152" class="s">one folder per asset,</text>
-  <text x="620" y="170" class="s">standard bundles; commit</text>
-  <text x="620" y="188" class="s">authored by the analyst</text>
-
-  <!-- orchestrator -->
-  <rect x="850" y="80" width="390" height="150" rx="14" class="box"/>
-  <text x="872" y="112" class="t">Orchestrator (pick one in the app)</text>
-  <text x="872" y="138" class="s">Databricks Jobs: commit to main, job at that sha</text>
-  <text x="872" y="160" class="s">GitHub Actions: pull request, workflows comment</text>
-  <text x="872" y="182" class="s">Azure DevOps or Jenkins: same command</text>
-  <text x="872" y="208" class="lab">python -m citizenops promote --from-commit HEAD</text>
-
-  <!-- staging -->
-  <rect x="850" y="300" width="390" height="120" rx="14" class="accent"/>
-  <text x="872" y="332" class="t">4  Staging gate</text>
-  <text x="872" y="356" class="s">bundle deploy to staging (SQL for metric views),</text>
-  <text x="872" y="374" class="s">governance rules per asset type, plain-language</text>
-  <text x="872" y="392" class="s">rules checked by an LLM, Genie IQ Scan score</text>
-
-  <!-- tech lead -->
-  <rect x="600" y="316" width="200" height="88" rx="14" class="box"/>
-  <text x="620" y="346" class="t">5  Tech lead</text>
-  <text x="620" y="370" class="s">reviews rules and diff,</text>
-  <text x="620" y="388" class="s">approves in the app</text>
-
-  <!-- production -->
-  <rect x="250" y="316" width="300" height="104" rx="14" class="accent"/>
-  <text x="272" y="348" class="t">6  Production</text>
-  <text x="272" y="372" class="s">publish the approved commit, certify it</text>
-  <text x="272" y="390" class="s">in Unity Catalog, owner, approver and</text>
-  <text x="272" y="408" class="s">version tags, Git tag per version</text>
-
-  <!-- state -->
-  <rect x="250" y="480" width="550" height="116" rx="14" class="uc"/>
-  <text x="272" y="512" class="t">State in Unity Catalog (one schema)</text>
-  <text x="272" y="536" class="s">promotions · stage_runs · deployments · registry · rules · kv</text>
-  <text x="272" y="556" class="s">every orchestrator writes the same stage result; the app only waits for it</text>
-  <text x="272" y="576" class="s">views vw_promotions, vw_stage_runs, vw_rule_failures</text>
-
-  <!-- deploys -->
-  <rect x="850" y="480" width="390" height="116" rx="14" class="box"/>
-  <text x="872" y="512" class="t">Deploys (AI/BI dashboard + app page)</text>
-  <text x="872" y="536" class="s">certified versions, time from send to certified,</text>
-  <text x="872" y="556" class="s">first-pass rate in staging, rules that block</text>
-  <text x="872" y="576" class="s">most often</text>
-
-  <!-- side services -->
-  <rect x="40" y="300" width="170" height="120" rx="14" class="box"/>
-  <text x="60" y="332" class="t">Shared services</text>
-  <text x="60" y="356" class="s">LLM endpoint (fix,</text>
-  <text x="60" y="374" class="s">AI rules) · SQL</text>
-  <text x="60" y="392" class="s">warehouse · bundles</text>
-
-  <rect x="40" y="480" width="170" height="116" rx="14" class="box"/>
-  <text x="60" y="512" class="t">citizenops.yml</text>
-  <text x="60" y="536" class="s">company, catalogs,</text>
-  <text x="60" y="554" class="s">schemas, folders, roles,</text>
-  <text x="60" y="572" class="s">rules, language, repo</text>
-
-  <!-- arrows -->
-  <path d="M210 155 H246" class="ln"/>
-  <path d="M550 155 H596" class="ln"/>
-  <path d="M800 155 H846" class="ln"/>
-  <path d="M1045 230 V296" class="ln"/>
-  <path d="M850 360 H804" class="ln"/>
-  <path d="M600 360 H554" class="ln"/>
-  <path d="M400 420 V476" class="dash"/>
-  <path d="M700 404 V476" class="dash"/>
-  <path d="M1000 420 L760 476" class="dash"/>
-  <path d="M800 538 H846" class="ln"/>
-  <path d="M210 330 L296 284" class="dash"/>
-  <path d="M210 380 H246" class="dash"/>
-  <text x="560" y="140" class="lab">commit</text>
-  <text x="1054" y="268" class="lab">stage at that commit</text>
-  <text x="812" y="348" class="lab">result</text>
-  <text x="560" y="348" class="lab">approve</text>
-  <text x="408" y="456" class="lab">every stage writes its result</text>
+      .eb { font-size: 12px; letter-spacing: .1em; fill: #FF3621; font-weight: 700; }
+      .ebw { font-size: 12px; letter-spacing: .1em; fill: #FFFFFF; font-weight: 700; }
+      .ebg { font-size: 12px; letter-spacing: .1em; fill: #2E7D5B; font-weight: 700; }
+      .ebm { font-size: 11px; letter-spacing: .1em; fill: #5A6470; font-weight: 700; }
+      .ut { font-size: 13px; font-weight: 700; fill: #1B3139; }
+      .bt { font-size: 13.5px; font-weight: 700; fill: #1B3139; }
+      .whot { font-size: 12px; font-weight: 700; fill: #1B3139; }
+      .numt { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+      .lt { font-size: 15px; font-weight: 700; fill: #1B3139; }
+      .ls { font-size: 12.5px; fill: #4A5560; }
+      .ln { stroke: #5A6470; stroke-width: 1.7; fill: none; marker-end: url(#a); }
+      .dash { stroke: #5A6470; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; marker-end: url(#a); }
+    </style></defs>
+<rect width="1660" height="820" fill="#F9F7F4"/>
+<text x="24" y="40" class="cap">CITIZENOPS · ONE PATH TO PRODUCTION FOR BUSINESS-BUILT ASSETS</text>
+<rect x="24" y="64" width="200" height="270" rx="14" class="box"/>
+<text x="42" y="94" class="eb">DEVELOPMENT</text>
+<circle cx="57" cy="125" r="16" class="who"/>
+<text x="57" y="129.5" class="whot" text-anchor="middle">BA</text>
+<text x="82" y="121" class="ut">Business analyst</text>
+<text x="82" y="138" class="s">builds in the UI</text>
+<rect x="36" y="158" width="176" height="48" rx="10" class="item"/>
+<svg x="48" y="169.0" width="26" height="26" viewBox="0 0 512 512"><rect x="64" y="288" width="104" height="160" rx="10" fill="#FABFBA"/><rect x="204" y="176" width="104" height="272" rx="10" fill="#FF5F46"/><rect x="344" y="64" width="104" height="384" rx="10" fill="#FABFBA"/></svg>
+<text x="84" y="179.0" class="t">Metric view</text>
+<text x="84" y="196.0" class="s">dev schema</text>
+<rect x="36" y="214" width="176" height="48" rx="10" class="item"/>
+<svg x="48" y="225.0" width="26" height="26" viewBox="0 0 512 512"><path d="M209.385 409.061C192.063 409.061 178.02 426.494 178.02 448H323.502C323.502 426.494 309.46 409.061 292.138 409.061H209.385Z" fill="#FF5F46"></path><path d="M459.812 206.815C428.864 256.533 382.402 324.948 361.655 342.503C340.909 360.058 310.141 391.703 238.824 391.703C188.862 391.703 145.885 359.614 126.81 313.595C126.811 313.648 126.811 313.703 126.812 313.756C124.109 307.041 117.538 302.298 109.855 302.297C99.7606 302.297 91.5767 310.481 91.5767 320.576C91.5769 322.945 92.0279 325.113 92.8485 327.047C97.2392 337.39 108.92 337.83 108.92 370.096C108.92 374.793 108.92 366.343 108.92 370.096C78.5784 370.096 53.9815 345.498 53.9809 315.157C53.9809 284.815 78.5781 260.218 108.92 260.218H116.288V260.208H203.559C210.079 260.208 216.337 262.969 220.41 268.059C227.547 276.978 233.017 285.281 237.048 292.133C240.783 298.481 251.969 298.543 255.667 292.173C259.566 285.456 264.744 277.343 271.309 268.619C275.386 263.201 281.863 260.208 288.644 260.208H321.094C368.515 260.208 394.508 237.472 407.78 221.085C414.648 212.606 424.403 206.815 435.315 206.815H459.812Z" fill="#FABFBA"></path><path d="M246.744 286.125C246.743 224.929 197.938 175.293 137.646 175.064C197.938 174.835 246.744 125.196 246.744 64C246.744 64 246.744 64 246.744 64C246.744 125.338 295.778 175.063 356.263 175.063C295.778 175.063 246.744 224.787 246.744 286.125Z" fill="#FF5F46"></path></svg>
+<text x="84" y="235.0" class="t">Genie space</text>
+<text x="84" y="252.0" class="s">dev folder</text>
+<rect x="36" y="270" width="176" height="48" rx="10" class="item"/>
+<svg x="48" y="281.0" width="26" height="26" viewBox="0 0 512 512"><path d="M447.936 64.0002L275.936 64.0002L275.936 208L447.936 208L447.936 64.0002Z" fill="#FABFBA"></path><path d="M275.998 448L447.998 448L447.998 240L275.998 240L275.998 448Z" fill="#FF5F46"></path><path d="M235.998 63.9998L63.9981 63.9998L63.9981 304L235.998 304L235.998 63.9998Z" fill="#FF5F46"></path><path d="M64.0664 448L236.066 448L236.066 338L64.0664 338L64.0664 448Z" fill="#FABFBA"></path></svg>
+<text x="84" y="291.0" class="t">AI/BI dashboard</text>
+<text x="84" y="308.0" class="s">dev folder</text>
+<rect x="24" y="352" width="200" height="248" rx="14" class="ghost"/>
+<text x="40" y="380" class="ebm">SERVICES, CONFIG</text>
+<rect x="34" y="394" width="180" height="58" rx="10" class="item"/>
+<svg x="46" y="413" width="26" height="26" viewBox="0 0 150 150"><path d="M75 37 C79.4 60.2 91.8 72.6 115 77 C91.8 81.4 79.4 93.8 75 117 C70.6 93.8 58.2 81.4 35 77 C58.2 72.6 70.6 60.2 75 37 Z" fill="#FFA999"></path><circle cx="45" cy="42" r="9" fill="#FF5F46"></circle><circle cx="106" cy="110" r="8" fill="#FF5F46"></circle><path d="M96 28 H122 V54" stroke="#FF5F46" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M54 122 H28 V96" stroke="#FF5F46" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<text x="82" y="416" class="t">LLM endpoint</text>
+<text x="82" y="433" class="s">Fix with AI and</text>
+<text x="82" y="449" class="s">plain-language rules</text>
+<rect x="34" y="458" width="180" height="58" rx="10" class="item"/>
+<svg x="46" y="477" width="26" height="26" viewBox="0 0 512 512"><path fill-rule="evenodd" clip-rule="evenodd" d="M152 448L448 448V272L152 272C103.399 272 64 311.399 64 360C64 408.601 103.399 448 152 448ZM152 400C174.091 400 192 382.091 192 360C192 337.909 174.091 320 152 320C129.909 320 112 337.909 112 360C112 382.091 129.909 400 152 400Z" fill="#FF5F46"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M360 240C408.601 240 448 200.601 448 152C448 103.399 408.601 64 360 64L64 64V240L360 240ZM360 192C382.091 192 400 174.091 400 152C400 129.909 382.091 112 360 112C337.909 112 320 129.909 320 152C320 174.091 337.909 192 360 192Z" fill="#FABFBA"></path></svg>
+<text x="82" y="480" class="t">SQL warehouse</text>
+<text x="82" y="497" class="s">every SQL statement</text>
+<text x="82" y="513" class="s">of app, job and CI</text>
+<rect x="34" y="522" width="180" height="58" rx="10" class="item"/>
+<svg x="46" y="541" width="26" height="26" viewBox="0 0 512 512"><path d="M104 48H312L424 160V464H104Z" fill="#FABFBA"/><path d="M312 48V160H424Z" fill="#FF5F46"/><rect x="160" y="240" width="200" height="34" fill="#FF5F46"/><rect x="160" y="306" width="200" height="34" fill="#FF5F46"/><rect x="160" y="372" width="128" height="34" fill="#FF5F46"/></svg>
+<text x="82" y="544" class="t">citizenops.yml</text>
+<text x="82" y="561" class="s">one file per company,</text>
+<text x="82" y="577" class="s">for app, job and CI</text>
+<rect x="272" y="64" width="300" height="424" rx="14" class="key"/>
+<svg x="290" y="78" width="22" height="22" viewBox="0 0 512 512"><path d="M64 64H224V224H64V64Z" fill="#FABFBA"></path><path d="M440 448L280 448L280 352C280 316.654 308.654 288 344 288L376 288C411.346 288 440 316.654 440 352L440 448Z" fill="#FABFBA"></path><path d="M152 288L240 448H64L152 288Z" fill="#FF5F46"></path><path d="M280 148C280 101.608 317.608 64 364 64V64C410.392 64 448 101.608 448 148V148C448 194.392 410.392 232 364 232V232C317.608 232 280 194.392 280 148V148Z" fill="#FF5F46"></path></svg>
+<text x="320" y="94" class="ebw">CITIZENOPS APP</text>
+<text x="290" y="116" class="sw">Databricks App · the user&#x27;s own identity</text>
+<rect x="286" y="132" width="272" height="62" rx="10" class="mod"/>
+<svg x="298" y="151" width="26" height="26" viewBox="0 0 512 512"><rect x="64" y="64" width="384" height="384" rx="80" fill="#FABFBA"/><path d="M150 262L222 334L366 182" stroke="#FF5F46" stroke-width="58" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="334" y="154" class="tw">Check in dev</text>
+<text x="334" y="171" class="sw">staging rules on the dev asset,</text>
+<text x="334" y="187" class="sw">no deploy, no commit</text>
+<rect x="286" y="202" width="272" height="62" rx="10" class="mod"/>
+<svg x="298" y="221" width="26" height="26" viewBox="0 0 150 150"><path d="M75 37 C79.4 60.2 91.8 72.6 115 77 C91.8 81.4 79.4 93.8 75 117 C70.6 93.8 58.2 81.4 35 77 C58.2 72.6 70.6 60.2 75 37 Z" fill="#FFA999"></path><circle cx="45" cy="42" r="9" fill="#FF5F46"></circle><circle cx="106" cy="110" r="8" fill="#FF5F46"></circle><path d="M96 28 H122 V54" stroke="#FF5F46" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M54 122 H28 V96" stroke="#FF5F46" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<text x="334" y="224" class="tw">Fix with AI</text>
+<text x="334" y="241" class="sw">metric views: corrected YAML,</text>
+<text x="334" y="257" class="sw">re-checked on a scratch copy</text>
+<rect x="286" y="272" width="272" height="62" rx="10" class="modhi"/>
+<svg x="298" y="291" width="26" height="26" viewBox="0 0 512 512"><rect x="64" y="64" width="384" height="384" rx="80" fill="#FABFBA"/><path d="M176 336L336 176M200 176H336V312" stroke="#FF5F46" stroke-width="56" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="334" y="294" class="tw">Send to production</text>
+<text x="334" y="311" class="sw">one button; the author never</text>
+<text x="334" y="327" class="sw">touches Git or YAML</text>
+<rect x="286" y="342" width="272" height="62" rx="10" class="mod"/>
+<circle cx="311" cy="374" r="14" class="who"/>
+<text x="311" y="378.5" class="whot" text-anchor="middle">TL</text>
+<text x="334" y="364" class="tw">Tech lead approves</text>
+<text x="334" y="381" class="sw">reviews rules and definition,</text>
+<text x="334" y="397" class="sw">approves or declines here</text>
+<rect x="286" y="412" width="272" height="62" rx="10" class="moddash"/>
+<text x="300" y="434" class="tw">Governance rules</text>
+<text x="300" y="451" class="sw">rules per asset type, plus your</text>
+<text x="300" y="467" class="sw">own rules in plain language</text>
+<rect x="272" y="520" width="300" height="80" rx="14" class="box"/>
+<svg x="288" y="538" width="26" height="26" viewBox="0 0 16 16"><path fill="#1B3139" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+<text x="326" y="547" class="t">Asset repo on GitHub</text>
+<text x="326" y="565" class="s">one folder per asset, standard bundles</text>
+<text x="326" y="581" class="s">commits by the analyst, a tag per version</text>
+<rect x="644" y="64" width="640" height="536" rx="14" class="area"/>
+<text x="660" y="94" class="eb">DATABRICKS WORKSPACE</text>
+<rect x="660" y="106" width="608" height="66" rx="10" class="box"/>
+<svg x="672" y="114" width="18" height="18" viewBox="0 0 512 512"><path d="M278.834 333.56H447.998V447.999H252.801L184.104 333.56H64V219.122L210.135 219.125L278.834 333.56Z" fill="#FF5F46"></path><path d="M327.895 178.438L447.998 178.439V292.879L301.863 292.878L233.164 178.442L64 178.439V64.0001L259.197 64.0032L327.895 178.438Z" fill="#FABFBA"></path></svg>
+<svg x="672" y="137" width="17" height="17" viewBox="0 0 16 16"><path fill="#1B3139" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+<text x="700" y="127" class="bt">Stages run on Databricks Jobs or GitHub Actions, picked in the app</text>
+<text x="700" y="146" class="lab"><tspan class="m">python -m citizenops promote</tspan> in every runner; each run writes its result to stage_runs</text>
+<text x="700" y="163" class="lab">other CI can call the same command (Azure DevOps and Jenkins examples, untested)</text>
+<rect x="660" y="186" width="280.0" height="348" rx="14" class="stg"/>
+<text x="676" y="216" class="h">Staging</text>
+<text x="676" y="236" class="s">at the commit the app sent</text>
+<rect x="670" y="250" width="260.0" height="62" rx="10" class="item"/>
+<svg x="682" y="269" width="26" height="26" viewBox="0 0 512 512"><path d="M256 56L448 152L256 248L64 152Z" fill="#FF5F46"/><path d="M64 200L256 296L448 200V360L256 456L64 360Z" fill="#FABFBA"/></svg>
+<text x="718" y="272" class="t">Deploy the candidate</text>
+<text x="718" y="289" class="s"><tspan class="m">bundle deploy -t staging</tspan></text>
+<text x="718" y="305" class="s">or SQL for metric views</text>
+<rect x="670" y="320" width="260.0" height="62" rx="10" class="item"/>
+<svg x="682" y="339" width="26" height="26" viewBox="0 0 512 512"><rect x="64" y="64" width="384" height="384" rx="80" fill="#FABFBA"/><path d="M150 262L222 334L366 182" stroke="#FF5F46" stroke-width="58" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="718" y="342" class="t">Rules per asset type</text>
+<text x="718" y="359" class="s">descriptions, synonyms, no PII,</text>
+<text x="718" y="375" class="s">certified sources, deps in prod</text>
+<rect x="670" y="390" width="260.0" height="62" rx="10" class="item"/>
+<svg x="682" y="409" width="26" height="26" viewBox="0 0 150 150"><path d="M75 37 C79.4 60.2 91.8 72.6 115 77 C91.8 81.4 79.4 93.8 75 117 C70.6 93.8 58.2 81.4 35 77 C58.2 72.6 70.6 60.2 75 37 Z" fill="#FFA999"></path><circle cx="45" cy="42" r="9" fill="#FF5F46"></circle><circle cx="106" cy="110" r="8" fill="#FF5F46"></circle><path d="M96 28 H122 V54" stroke="#FF5F46" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M54 122 H28 V96" stroke="#FF5F46" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<text x="718" y="412" class="t">Plain-language rules</text>
+<text x="718" y="429" class="s">your own rules, judged by</text>
+<text x="718" y="445" class="s">the LLM with ai_query</text>
+<rect x="670" y="460" width="260.0" height="62" rx="10" class="item"/>
+<svg x="682" y="479" width="26" height="26" viewBox="0 0 512 512"><path d="M209.385 409.061C192.063 409.061 178.02 426.494 178.02 448H323.502C323.502 426.494 309.46 409.061 292.138 409.061H209.385Z" fill="#FF5F46"></path><path d="M459.812 206.815C428.864 256.533 382.402 324.948 361.655 342.503C340.909 360.058 310.141 391.703 238.824 391.703C188.862 391.703 145.885 359.614 126.81 313.595C126.811 313.648 126.811 313.703 126.812 313.756C124.109 307.041 117.538 302.298 109.855 302.297C99.7606 302.297 91.5767 310.481 91.5767 320.576C91.5769 322.945 92.0279 325.113 92.8485 327.047C97.2392 337.39 108.92 337.83 108.92 370.096C108.92 374.793 108.92 366.343 108.92 370.096C78.5784 370.096 53.9815 345.498 53.9809 315.157C53.9809 284.815 78.5781 260.218 108.92 260.218H116.288V260.208H203.559C210.079 260.208 216.337 262.969 220.41 268.059C227.547 276.978 233.017 285.281 237.048 292.133C240.783 298.481 251.969 298.543 255.667 292.173C259.566 285.456 264.744 277.343 271.309 268.619C275.386 263.201 281.863 260.208 288.644 260.208H321.094C368.515 260.208 394.508 237.472 407.78 221.085C414.648 212.606 424.403 206.815 435.315 206.815H459.812Z" fill="#FABFBA"></path><path d="M246.744 286.125C246.743 224.929 197.938 175.293 137.646 175.064C197.938 174.835 246.744 125.196 246.744 64C246.744 64 246.744 64 246.744 64C246.744 125.338 295.778 175.063 356.263 175.063C295.778 175.063 246.744 224.787 246.744 286.125Z" fill="#FF5F46"></path></svg>
+<text x="718" y="482" class="t">IQ Scan for Genie spaces</text>
+<text x="718" y="499" class="s">Genie Workbench score,</text>
+<text x="718" y="515" class="s">minimum IQ rule</text>
+<rect x="988.0" y="186" width="280.0" height="348" rx="14" class="prd"/>
+<text x="1004.0" y="216" class="h">Production</text>
+<text x="1004.0" y="236" class="s">after the tech lead approves</text>
+<rect x="998.0" y="250" width="260.0" height="62" rx="10" class="item"/>
+<svg x="1010.0" y="269" width="26" height="26" viewBox="0 0 512 512"><path d="M256 56L448 152L256 248L64 152Z" fill="#FF5F46"/><path d="M64 200L256 296L448 200V360L256 456L64 360Z" fill="#FABFBA"/></svg>
+<text x="1046.0" y="272" class="t">Publish the commit</text>
+<text x="1046.0" y="289" class="s"><tspan class="m">bundle deploy -t prod</tspan></text>
+<text x="1046.0" y="305" class="s">re-checks deps and sources</text>
+<rect x="998.0" y="320" width="260.0" height="62" rx="10" class="item"/>
+<svg x="1010.0" y="339" width="26" height="26" viewBox="0 0 512 512"><path d="M255.38 185.263L194.172 220.632V291.368L255.38 326.737L316.588 291.368V220.632L255.38 185.263Z" fill="#FF5F46"></path><path d="M384.434 181.579H454.86L419.462 120.421L384.434 181.579Z" fill="#FF5F46"></path><path d="M384.434 330.79L419.831 391.947L455.229 330.79H384.434Z" fill="#FF5F46"></path><path d="M219.98 466H290.407L255.009 404.842L219.98 466Z" fill="#FF5F46"></path><path d="M55.5312 330.79L90.9288 391.947L126.326 330.79H55.5312Z" fill="#FF5F46"></path><path d="M55.5312 181.579H125.958L90.5601 120.421L55.5312 181.579Z" fill="#FF5F46"></path><path d="M219.98 46L255.378 107.158L290.776 46H219.98Z" fill="#FF5F46"></path><path d="M322.487 58.1582L281.559 128.895L352.354 169.79L393.282 99.0529L322.487 58.1582Z" fill="#FABFBA"></path><path d="M460.392 215.105H378.535V296.895H460.392V215.105Z" fill="#FABFBA"></path><path d="M352.354 342.579L281.559 383.474L322.487 454.211L393.282 413.316L352.354 342.579Z" fill="#FABFBA"></path><path d="M158.038 342.579L117.109 413.316L187.905 454.211L228.833 383.474L158.038 342.579Z" fill="#FABFBA"></path><path d="M131.857 215.105H50V296.895H131.857V215.105Z" fill="#FABFBA"></path><path d="M187.905 58.1582L117.109 99.0529L158.038 169.79L228.833 128.895L187.905 58.1582Z" fill="#FABFBA"></path></svg>
+<text x="1046.0" y="342" class="t">Certified in Unity Catalog</text>
+<text x="1046.0" y="359" class="s"><tspan class="m">system.certification_status</tspan></text>
+<text x="1046.0" y="375" class="s"><tspan class="m">= certified</tspan></text>
+<rect x="998.0" y="390" width="260.0" height="62" rx="10" class="item"/>
+<svg x="1010.0" y="409" width="26" height="26" viewBox="0 0 512 512"><path d="M64 64H248L456 272L272 456L64 248Z" fill="#FABFBA"/><circle cx="168" cy="168" r="44" fill="#FF5F46"/></svg>
+<text x="1046.0" y="412" class="t">Owner, approver, version</text>
+<text x="1046.0" y="429" class="s"><tspan class="m">business_owner · approved_by</tspan></text>
+<text x="1046.0" y="445" class="s"><tspan class="m">citizenops_version</tspan> tags</text>
+<rect x="998.0" y="460" width="260.0" height="62" rx="10" class="item"/>
+<svg x="1010.0" y="479" width="26" height="26" viewBox="0 0 512 512"><circle cx="352" cy="176" r="64" fill="#FABFBA"/><path d="M256 448C256 368 296 304 352 304S448 368 448 448Z" fill="#FABFBA"/><circle cx="184" cy="160" r="80" fill="#FF5F46"/><path d="M48 448C48 352 108 280 184 280S320 352 320 448Z" fill="#FF5F46"/></svg>
+<text x="1046.0" y="482" class="t">Shared with consumers</text>
+<text x="1046.0" y="499" class="s">SELECT on metric views, CAN RUN</text>
+<text x="1046.0" y="515" class="s">on Genie spaces and dashboards</text>
+<rect x="1332" y="64" width="304" height="536" rx="14" class="box"/>
+<text x="1350" y="94" class="eb">USE</text>
+<rect x="1346" y="110" width="276" height="118" rx="10" class="item"/>
+<svg x="1358" y="124" width="34" height="34" viewBox="0 0 512 512"><path d="M209.385 409.061C192.063 409.061 178.02 426.494 178.02 448H323.502C323.502 426.494 309.46 409.061 292.138 409.061H209.385Z" fill="#FF5F46"></path><path d="M459.812 206.815C428.864 256.533 382.402 324.948 361.655 342.503C340.909 360.058 310.141 391.703 238.824 391.703C188.862 391.703 145.885 359.614 126.81 313.595C126.811 313.648 126.811 313.703 126.812 313.756C124.109 307.041 117.538 302.298 109.855 302.297C99.7606 302.297 91.5767 310.481 91.5767 320.576C91.5769 322.945 92.0279 325.113 92.8485 327.047C97.2392 337.39 108.92 337.83 108.92 370.096C108.92 374.793 108.92 366.343 108.92 370.096C78.5784 370.096 53.9815 345.498 53.9809 315.157C53.9809 284.815 78.5781 260.218 108.92 260.218H116.288V260.208H203.559C210.079 260.208 216.337 262.969 220.41 268.059C227.547 276.978 233.017 285.281 237.048 292.133C240.783 298.481 251.969 298.543 255.667 292.173C259.566 285.456 264.744 277.343 271.309 268.619C275.386 263.201 281.863 260.208 288.644 260.208H321.094C368.515 260.208 394.508 237.472 407.78 221.085C414.648 212.606 424.403 206.815 435.315 206.815H459.812Z" fill="#FABFBA"></path><path d="M246.744 286.125C246.743 224.929 197.938 175.293 137.646 175.064C197.938 174.835 246.744 125.196 246.744 64C246.744 64 246.744 64 246.744 64C246.744 125.338 295.778 175.063 356.263 175.063C295.778 175.063 246.744 224.787 246.744 286.125Z" fill="#FF5F46"></path></svg>
+<text x="1402" y="140" class="h">Genie One</text>
+<text x="1402" y="160" class="s">the business asks across the Genie</text>
+<text x="1402" y="176" class="s">spaces, dashboards and metric</text>
+<text x="1402" y="192" class="s">views each person can access;</text>
+<text x="1402" y="208" class="s">certified assets come first</text>
+<rect x="1346" y="261.3333333333333" width="276" height="62" rx="10" class="item"/>
+<svg x="1358" y="280.3333333333333" width="26" height="26" viewBox="0 0 512 512"><circle cx="352" cy="176" r="64" fill="#FABFBA"/><path d="M256 448C256 368 296 304 352 304S448 368 448 448Z" fill="#FABFBA"/><circle cx="184" cy="160" r="80" fill="#FF5F46"/><path d="M48 448C48 352 108 280 184 280S320 352 320 448Z" fill="#FF5F46"/></svg>
+<text x="1394" y="283.3333333333333" class="t">Certified assets</text>
+<text x="1394" y="300.3333333333333" class="s">consumers use the approved</text>
+<text x="1394" y="316.3333333333333" class="s">version, not drafts or copies</text>
+<rect x="1346" y="356.6666666666667" width="276" height="138" rx="10" class="ghost"/>
+<text x="1360" y="378.6666666666667" class="ebm">WORKS ALONGSIDE</text>
+<svg x="1360" y="390.6666666666667" width="26" height="26" viewBox="57.9 14.2 18.6 18.6"><path d="M71.8067 16.4766C68.5762 14.2161 64.1778 14.6606 61.4649 17.5216C58.7519 20.3826 58.5416 24.7984 60.9703 27.9043L63.3952 26.1244C62.1915 24.6312 61.9471 22.5815 62.7658 20.8471C63.5845 19.1127 65.3224 17.9987 67.2402 17.979V19.8737Z" fill="#43C9ED"/><path d="M62.6179 29.4717C65.8484 31.7322 70.2468 31.2877 72.9597 28.4267C75.6727 25.5657 75.883 21.1499 73.4543 18.044L71.0294 19.8239C72.2331 21.3171 72.4775 23.3668 71.6588 25.1012C70.8401 26.8356 69.1022 27.9496 67.1844 27.9693V26.0746Z" fill="#0194E2"/></svg>
+<text x="1394" y="408.6666666666667" class="t">GenieOps</text>
+<text x="1360" y="432.6666666666667" class="s">traces Genie conversations in MLflow</text>
+<text x="1360" y="448.6666666666667" class="s">for continuous improvement; its fixes</text>
+<text x="1360" y="464.6666666666667" class="s">come back through CitizenOps</text>
+<text x="1360" y="482.6666666666667" class="note">not part of CitizenOps, no code dependency</text>
+<rect x="1346" y="528" width="276" height="62" rx="10" class="item"/>
+<svg x="1358" y="547" width="26" height="26" viewBox="0 0 512 512"><path d="M447.936 64.0002L275.936 64.0002L275.936 208L447.936 208L447.936 64.0002Z" fill="#FABFBA"></path><path d="M275.998 448L447.998 448L447.998 240L275.998 240L275.998 448Z" fill="#FF5F46"></path><path d="M235.998 63.9998L63.9981 63.9998L63.9981 304L235.998 304L235.998 63.9998Z" fill="#FF5F46"></path><path d="M64.0664 448L236.066 448L236.066 338L64.0664 338L64.0664 448Z" fill="#FABFBA"></path></svg>
+<text x="1394" y="550" class="t">Deploys dashboard</text>
+<text x="1394" y="567" class="s">certified versions, time to certified,</text>
+<text x="1394" y="583" class="s">first-pass rate, rules that block</text>
+<rect x="24" y="624" width="1612" height="92" rx="14" class="uc"/>
+<svg x="38" y="633" width="20" height="20" viewBox="0 0 512 512"><path d="M255.38 185.263L194.172 220.632V291.368L255.38 326.737L316.588 291.368V220.632L255.38 185.263Z" fill="#FF5F46"></path><path d="M384.434 181.579H454.86L419.462 120.421L384.434 181.579Z" fill="#FF5F46"></path><path d="M384.434 330.79L419.831 391.947L455.229 330.79H384.434Z" fill="#FF5F46"></path><path d="M219.98 466H290.407L255.009 404.842L219.98 466Z" fill="#FF5F46"></path><path d="M55.5312 330.79L90.9288 391.947L126.326 330.79H55.5312Z" fill="#FF5F46"></path><path d="M55.5312 181.579H125.958L90.5601 120.421L55.5312 181.579Z" fill="#FF5F46"></path><path d="M219.98 46L255.378 107.158L290.776 46H219.98Z" fill="#FF5F46"></path><path d="M322.487 58.1582L281.559 128.895L352.354 169.79L393.282 99.0529L322.487 58.1582Z" fill="#FABFBA"></path><path d="M460.392 215.105H378.535V296.895H460.392V215.105Z" fill="#FABFBA"></path><path d="M352.354 342.579L281.559 383.474L322.487 454.211L393.282 413.316L352.354 342.579Z" fill="#FABFBA"></path><path d="M158.038 342.579L117.109 413.316L187.905 454.211L228.833 383.474L158.038 342.579Z" fill="#FABFBA"></path><path d="M131.857 215.105H50V296.895H131.857V215.105Z" fill="#FABFBA"></path><path d="M187.905 58.1582L117.109 99.0529L158.038 169.79L228.833 128.895L187.905 58.1582Z" fill="#FABFBA"></path></svg>
+<text x="66" y="648" class="s"><tspan class="ebg">UNITY CATALOG</tspan><tspan class="lab">   one workspace per installation; each environment is a schema and a folder (names from the demo citizenops.yml)</tspan></text>
+<text x="40" y="674" class="ut">dev</text>
+<text x="40" y="691" class="m">bricksstore_us_dev</text>
+<text x="40" y="706" class="m">/Shared/citizenops/dev</text>
+<text x="288" y="674" class="ut">state schema: citizenops</text>
+<text x="288" y="691" class="m">promotions · stage_runs · deployments</text>
+<text x="288" y="706" class="m">registry · rules · kv</text>
+<text x="674" y="674" class="ut">staging</text>
+<text x="674" y="691" class="m">bricksstore_us_staging</text>
+<text x="674" y="706" class="m">/Shared/citizenops/staging</text>
+<text x="1002.0" y="674" class="ut">prod</text>
+<text x="1002.0" y="691" class="m">bricksstore_us_prod</text>
+<text x="1002.0" y="706" class="m">/Shared/citizenops/prod</text>
+<text x="1348" y="674" class="ut">views for Deploys</text>
+<text x="1348" y="691" class="m">vw_promotions · vw_stage_runs</text>
+<text x="1348" y="706" class="m">vw_rule_failures</text>
+<path d="M224 163 H270" class="ln"/>
+<circle cx="248.0" cy="163" r="13" class="num"/>
+<text x="248.0" y="168" class="numt" text-anchor="middle">1</text>
+<circle cx="558" cy="233" r="13" class="num"/>
+<text x="558" y="238" class="numt" text-anchor="middle">2</text>
+<path d="M572 303 H658" class="ln"/>
+<circle cx="608.0" cy="303" r="13" class="num"/>
+<text x="608.0" y="308" class="numt" text-anchor="middle">3</text>
+<path d="M660 356 H574" class="ln"/>
+<text x="608.0" y="349" class="lab" text-anchor="middle">result</text>
+<circle cx="558" cy="384" r="13" class="num"/>
+<text x="558" y="389" class="numt" text-anchor="middle">4</text>
+<path d="M940.0 221 H986.0" class="ln"/>
+<circle cx="964.0" cy="221" r="13" class="num"/>
+<text x="964.0" y="226" class="numt" text-anchor="middle">5</text>
+<path d="M1268.0 221 H1330" class="ln"/>
+<circle cx="1308.0" cy="221" r="13" class="num"/>
+<text x="1308.0" y="226" class="numt" text-anchor="middle">6</text>
+<path d="M422.0 488 V518" class="dash"/>
+<text x="432.0" y="509" class="lab">commit, tag</text>
+<path d="M572 572 H1128.0 V536" class="dash"/>
+<text x="820.0" y="562" class="lab" text-anchor="middle">production deploys the approved commit</text>
+<path d="M224 440 H270" class="dash"/>
+<path d="M1484.0 624 V592" class="dash"/>
+<circle cx="38.0" cy="754" r="13" class="num"/>
+<text x="38.0" y="759" class="numt" text-anchor="middle">1</text>
+<text x="60.0" y="759" class="lt">Check in dev</text>
+<text x="60.0" y="778" class="ls">staging rules on the dev asset,</text>
+<text x="60.0" y="794" class="ls">no deploy, no commit</text>
+<circle cx="306.6666666666667" cy="754" r="13" class="num"/>
+<text x="306.6666666666667" y="759" class="numt" text-anchor="middle">2</text>
+<text x="328.6666666666667" y="759" class="lt">Fix with AI</text>
+<text x="328.6666666666667" y="778" class="ls">corrected metric view, re-checked</text>
+<text x="328.6666666666667" y="794" class="ls">before it touches dev</text>
+<circle cx="575.3333333333334" cy="754" r="13" class="num"/>
+<text x="575.3333333333334" y="759" class="numt" text-anchor="middle">3</text>
+<text x="597.3333333333334" y="759" class="lt">Git and staging</text>
+<text x="597.3333333333334" y="778" class="ls">commit as the analyst, bundle</text>
+<text x="597.3333333333334" y="794" class="ls">deploy, rules by type and by LLM</text>
+<circle cx="844.0" cy="754" r="13" class="num"/>
+<text x="844.0" y="759" class="numt" text-anchor="middle">4</text>
+<text x="866.0" y="759" class="lt">Tech lead approves</text>
+<text x="866.0" y="778" class="ls">in the app, with the gate results</text>
+<text x="866.0" y="794" class="ls">and the definition</text>
+<circle cx="1112.6666666666667" cy="754" r="13" class="num"/>
+<text x="1112.6666666666667" y="759" class="numt" text-anchor="middle">5</text>
+<text x="1134.6666666666667" y="759" class="lt">Certified in production</text>
+<text x="1134.6666666666667" y="778" class="ls">the approved commit, certification,</text>
+<text x="1134.6666666666667" y="794" class="ls">owner, approver and version tags</text>
+<circle cx="1381.3333333333335" cy="754" r="13" class="num"/>
+<text x="1381.3333333333335" y="759" class="numt" text-anchor="middle">6</text>
+<text x="1403.3333333333335" y="759" class="lt">Genie One ready</text>
+<text x="1403.3333333333335" y="778" class="ls">only the certified version is</text>
+<text x="1403.3333333333335" y="794" class="ls">shared with consumers</text>
 </svg>
