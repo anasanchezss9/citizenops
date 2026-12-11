@@ -191,7 +191,7 @@ or Spanish.
 
 | Screen | Route | What it shows |
 |---|---|---|
-| My assets | `#/assets` | the dev assets of each type, with their last promotion and certified version; Check in dev, Fix with AI and Send to production |
+| My assets | `#/assets` | the dev assets of each type, with their last promotion and certified version; Check in dev, Fix with AI and Send to production. A search box filters the list in the browser by name, description or key, ignoring accents and case, with name matches first and 20 assets at a time |
 | Promotion | `#/promotions/<id>` | the five steps, the rules of each stage, the commits, the pull request and the log; the tech lead approves or declines here |
 | Approvals | `#/approvals` | the promotions waiting for a tech lead, then all promotions |
 | Certified assets | `#/catalog` | the certified version of each asset, with owner, approver and a link to the production object |
