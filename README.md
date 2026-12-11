@@ -382,6 +382,16 @@ deployed app and assembled with ffmpeg, with the scenes cut to the narration.
   them.
 - **The orchestrator is a choice, not the product.** Every orchestrator writes the same stage result to the state
   tables, and the app only waits for it.
+- **State in Delta, not in a separate database.** Promotions with their approvals, stage runs, deployments, the
+  certified registry, the rules and the app settings live in Delta tables in the state schema in Unity Catalog
+  ([App architecture](#app-architecture) lists them). They are governed like any other table, with permissions, lineage
+  and history for audits; the Deploys dashboard and the stage runner (the Databricks job or GitHub Actions) read them
+  directly through the SQL warehouse, with no sync; and there is no extra database to provision. The rules change
+  rarely, and the app caches them for 30 seconds. The cost is speed and concurrency: every state write is a SQL
+  statement on the warehouse (a MERGE for a promotion) that takes seconds, and simultaneous writes can conflict, which
+  the app retries. For installations with many promotions at once, the natural next step is a Lakebase (managed
+  Postgres) backend for the promotion state, with writes in milliseconds and row-level concurrency control, synced back
+  to Unity Catalog for the dashboard. CitizenOps doesn't have that backend today.
 - **The author's identity in dev, the service principal in production.** Exports and AI fixes run as the analyst;
   staging and production run as the job or the CI service principal.
 - **The AI proposes, the rules decide.** An AI fix is only offered after it passes the rules on a scratch copy, and
