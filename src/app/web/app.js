@@ -43,6 +43,7 @@ const P = {
   gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
   refresh: "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7", plus: "M12 5v14M5 12h14", trash: "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
   chart: "M3 3v18h18M7 15l4-4 3 3 6-7", undo: "M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3", x: "M6 6l12 12M18 6L6 18",
+  search: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35",
 };
 const TYPE_ICON = { metric_view: "metric", genie_space: "genie", dashboard: "dash" };
 const Icon = ({ n, s = 18 }) => html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d=${P[n]} /></svg>`;
@@ -51,6 +52,15 @@ const Head = ({ eyebrow, title, sub, crumbs, right }) => html`<div className="he
 function Chip({ st, label }) { const { t } = useContext(Ctx); return html`<span className=${"chip " + (ST[st] || "none")}><i></i>${label || t("status." + st)}</span>`; }
 const Orch = ({ o }) => { const { t } = useContext(Ctx); return html`<span className=${"pill " + o}>${t("orch." + o)}</span>`; };
 const when = (iso, lang) => iso ? new Date(iso).toLocaleString(LOCALE[lang], { dateStyle: "short", timeStyle: "short" }) : "–";
+const fold = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function search(items, q) {
+  const words = fold(q).split(/\s+/).filter(Boolean);
+  if (!words.length) return items;
+  const inName = (a) => words.every((w) => fold(a.title).includes(w));
+  return items.filter((a) => { const text = [a.title, a.description, a.key, a.ref].map(fold).join(" "); return words.every((w) => text.includes(w)); })
+    .sort((x, y) => inName(y) - inName(x));
+}
+const PAGE = 20;
 
 function ruleName(t, type, r) { return r.name || t(`rule.${type}.${r.id}.name`); }
 function ruleDetail(t, r) { return r.detail && typeof r.detail === "object" ? t(r.detail.k, r.detail.p) : (r.detail || ""); }
@@ -188,8 +198,12 @@ function Assets() {
   const [busy, setBusy] = useState(null);
   const [checking, setChecking] = useState(null);
   const [refresh, setRefresh] = useState(0);
+  const [q, setQ] = useState("");
+  const [limit, setLimit] = useState(PAGE);
   const [s, reload] = useData(() => api("GET", `/api/assets?type=${type}${refresh ? "&refresh=1" : ""}`), [type, refresh], 15000);
-  const pick = (k) => { localStorage.setItem("type", k); setType(k); setChecking(null); };
+  const pick = (k) => { localStorage.setItem("type", k); setType(k); setChecking(null); setQ(""); setLimit(PAGE); };
+  const fresh = s.data && s.data.type === type, all = fresh ? s.data.assets : [];
+  const found = search(all, q), shown = found.slice(0, limit), searching = fold(q).trim() !== "";
   async function promote(a) {
     setBusy(a.ref);
     try { const p = await api("POST", "/api/promote", { type, ref: a.ref, name: a.name, area: area[a.ref] || (a.last && a.last.area) || me.areas[0] }); toast(t("ui.sent")); go(`#/promotions/${p.id}`); }
@@ -199,11 +213,15 @@ function Assets() {
   return html`<div className="stack">
     <${Head} eyebrow=${t("ui.analyst_sub")} title=${t("assets.title")} sub=${t("assets.sub")} right=${html`<span className="small muted">${t("ui.orchestrated_by")}</span> <${Orch} o=${me.orchestrator} />`} />
     <${Tabs} value=${type} onChange=${pick} />
-    <div className="row between small muted"><span>${t("assets.where." + type, { schema: `${dev.catalog}.${dev.schema}`, folder: dev.folder })}</span>
+    <div className="search">
+      <label className="field"><${Icon} n="search" s=${17} /><input type="search" value=${q} placeholder=${t("assets.search." + type)} aria-label=${t("assets.search." + type)}
+        onChange=${(e) => { setQ(e.target.value); setLimit(PAGE); }} /></label>
+      <span className="small muted">${searching && fresh ? t("assets.found." + type, { n: found.length, total: all.length }) : t("assets.where." + type, { schema: `${dev.catalog}.${dev.schema}`, folder: dev.folder })}</span>
       <button className="btn sm" onClick=${() => setRefresh(refresh + 1)}><${Icon} n="refresh" s=${14} /> ${t("ui.refresh")}</button></div>
-    ${s.loading ? html`<${Loading} />` : s.error ? html`<div className="card">${s.error}</div>` : html`<div className="stack">
-      ${s.data.assets.length === 0 && html`<div className="card empty">${t("assets.empty." + type)}</div>`}
-      ${s.data.assets.map((a) => {
+    ${s.error ? html`<div className="card">${s.error}</div>` : !fresh ? html`<${Loading} />` : html`<div className="stack">
+      ${all.length === 0 && html`<div className="card empty">${t("assets.empty." + type)}</div>`}
+      ${all.length > 0 && found.length === 0 && html`<div className="card empty">${t("assets.no_match." + type, { q: q.trim() })}</div>`}
+      ${shown.map((a) => {
         const u = a.last, active = u && ACTIVE.includes(u.status);
         return html`<${React.Fragment} key=${a.ref}><div className="card agent">
           <div>
@@ -227,7 +245,8 @@ function Assets() {
           </div>
         </div>
         ${checking === a.ref && html`<${DevCheck} a=${a} type=${type} onClose=${() => setChecking(null)} />`}<//>`;
-      })}</div>`}
+      })}
+      ${found.length > shown.length && html`<div className="row" style=${{ justifyContent: "center" }}><button className="btn" onClick=${() => setLimit(limit + PAGE)}>${t("assets.more", { n: found.length - shown.length })}</button></div>`}</div>`}
   </div>`;
 }
 

@@ -4,8 +4,12 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -118,8 +122,8 @@ def test_frontend_keys_are_translated():
         for v in values:
             assert prefix + v in en
     for t in ADAPTERS:
-        for k in ("type.{t}", "type.{t}.plural", "assets.where.{t}", "assets.empty.{t}", "cert.title.{t}", "cert.access.{t}",
-                  "cert.open.{t}", "gate.fix_note.{t}"):
+        for k in ("type.{t}", "type.{t}.plural", "assets.where.{t}", "assets.empty.{t}", "assets.search.{t}", "assets.found.{t}",
+                  "assets.no_match.{t}", "cert.title.{t}", "cert.access.{t}", "cert.open.{t}", "gate.fix_note.{t}"):
             assert k.format(t=t) in en, k.format(t=t)
     for o in ("jobs", "github_actions"):
         for k in ("step.{s}.sub.{o}", "decision.sub.{o}", "git.sub.{o}"):
@@ -127,6 +131,20 @@ def test_frontend_keys_are_translated():
                 assert k.format(s=s, o=o) in en, k.format(s=s, o=o)
         for i in range(1, 5):
             assert f"settings.{o}.step{i}" in en
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node to run the front end search")
+def test_asset_search_ignores_accents_and_ranks_name_matches_first():
+    js = (ROOT / "src" / "app" / "web" / "app.js").read_text()
+    code = re.search(r"^const fold = .*?;$", js, re.M).group(0) + "\n" + re.search(r"^function search\(.*?^}$", js, re.M | re.S).group(0)
+    items = [{"title": "mv_returns", "description": "Devoluções por loja and sales channel", "key": "metric_views/mv_returns", "ref": "main.dev.mv_returns"},
+             {"title": "mv_sales", "description": "Net revenue and returns by store", "key": "metric_views/mv_sales", "ref": "main.dev.mv_sales"},
+             {"title": "Store performance", "description": None, "key": "dashboards/store_performance", "ref": "01f0abc"}]
+    queries = ["", "  ", "devolucoes", "SALES", "store returns", "01F0ABC", "null"]
+    script = f"{code}\nconst items = {json.dumps(items)};\nconsole.log(JSON.stringify({json.dumps(queries)}.map((q) => search(items, q).map((a) => a.title))));"
+    out = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
+    assert out == [["mv_returns", "mv_sales", "Store performance"], ["mv_returns", "mv_sales", "Store performance"],
+                   ["mv_returns"], ["mv_sales", "mv_returns"], ["mv_sales"], ["Store performance"], []]
 
 
 META = {"owner_email": "ana@x.com", "area": "Sales", "approved_by": "lead@x.com"}
