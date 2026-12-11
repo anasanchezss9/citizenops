@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 
 from .. import bundle, render
 from ..rules import Check
-from .base import Ctx, ai_rules, asset_key, check_dependencies, short_error
+from .base import Ctx, ai_rules, asset_key, certification_tags, check_dependencies, short_error, tag_workspace_object
 
 TYPE = "dashboard"
 FOLDER = "dashboards"
@@ -153,4 +153,6 @@ def certify(ctx: Ctx, name: str, files: dict[str, str], dep: dict, meta: dict, v
     ctx.api("PATCH", f"/api/2.0/permissions/dashboards/{dep['object_id']}", body={
         "access_control_list": [{"group_name": s.consumers_workspace_group, "permission_level": "CAN_RUN"}]})
     ctx.log(f"Granted CAN_RUN on dashboard {dep['object_id']} to {s.consumers_workspace_group}")
-    return {"description": "", "sources": _sources(rendered(ctx, files, "prod"))}
+    tags = certification_tags(meta, version)
+    tag_workspace_object(ctx, "dashboards", dep["object_id"], tags)
+    return {"tags": tags, "description": "", "sources": _sources(rendered(ctx, files, "prod"))}

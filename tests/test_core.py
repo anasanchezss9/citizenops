@@ -129,6 +129,72 @@ def test_frontend_keys_are_translated():
             assert f"settings.{o}.step{i}" in en
 
 
+META = {"owner_email": "ana@x.com", "area": "Sales", "approved_by": "lead@x.com"}
+CERT_TAGS = {"system.certification_status": "certified", "business_owner": "ana@x.com", "business_area": "Sales",
+             "approved_by": "lead@x.com", "citizenops_version": "3"}
+
+
+def _certify(type_: str, files: dict, dep: dict, existing: set = frozenset(), aborted: int = 0, meta: dict = META):
+    """certify() of one adapter against a fake workspace: SQL statements, REST calls and the tags left on the object.
+    POST of a key in `existing` answers ALREADY_EXISTS; the first `aborted` tag writes answer ABORTED."""
+    from types import SimpleNamespace
+    from databricks.sdk.errors import Aborted, AlreadyExists
+    statements, calls, tags, left = [], [], {}, {"aborted": aborted}
+
+    def api(method, path, body=None, query=None):
+        calls.append((method, path, body, query))
+        if "entity-tag-assignments" not in path:
+            return {}
+        if left["aborted"]:
+            left["aborted"] -= 1
+            raise Aborted("Concurrent modification detected. Please retry.")
+        if method == "POST":
+            if body["tag_key"] in existing:
+                raise AlreadyExists(f"Tag assignment with key {body['tag_key']} already exists")
+            tags[(body["entity_type"], body["entity_id"], body["tag_key"])] = body["tag_value"]
+        if method == "PATCH":
+            assert query == {"update_mask": "tag_value"}
+            entity_type, entity_id, _, key = path.split("/")[-4:]
+            tags[(entity_type, entity_id, key)] = body["tag_value"]
+        return {}
+
+    ctx = SimpleNamespace(settings=settings.from_dict(CONFIG), api=api, log=lambda m: None,
+                          sql=lambda q: statements.append(q) or [])
+    details = ADAPTERS[type_].certify(ctx, "x", files, dep, meta, 3)
+    return details, statements, calls, tags
+
+
+def test_metric_view_certify_sets_the_tags_in_unity_catalog():
+    fq = "prod_cat.bricksstore_us.mv_a"
+    details, statements, _, _ = _certify("metric_view", {"metric_view.yaml": "source: t\nmeasures: []\n"}, {"object_name": fq})
+    assert details["tags"] == CERT_TAGS
+    for k, v in CERT_TAGS.items():
+        assert f"SET TAG ON TABLE {fq} `{k}` = `{v}`" in statements
+
+
+def test_genie_space_and_dashboard_certify_set_the_same_tags(monkeypatch):
+    monkeypatch.setattr("citizenops.assets.base.time.sleep", lambda s: None)
+    space = json.dumps({"data_sources": {"tables": [{"identifier": "prod_cat.bricksstore_us.mv_a"}]}})
+    dash = json.dumps({"datasets": [{"name": "d", "query": "SELECT 1", "catalog": "prod_cat", "schema": "bricksstore_us"}]})
+    cases = {"genie_space": ("geniespaces", {"asset.json": "{}", "src/space.json": space, "targets/prod/space.json": space}),
+             "dashboard": ("dashboards", {"asset.json": "{}", "src/dashboard.lvdash.json": dash,
+                                          "targets/prod/dashboard.lvdash.json": dash})}
+    for type_, (entity_type, files) in cases.items():
+        details, _, calls, tags = _certify(type_, files, {"object_id": "o1"}, existing={"citizenops_version"}, aborted=1)
+        assert details["tags"] == CERT_TAGS
+        assert tags == {(entity_type, "o1", k): v for k, v in CERT_TAGS.items()}, "a tag of the previous version is updated"
+        assert any(c[0] == "PATCH" and c[1].endswith(f"/{entity_type}/o1/tags/citizenops_version") for c in calls)
+
+
+def test_certify_skips_empty_tags():
+    _, statements, _, _ = _certify("metric_view", {"metric_view.yaml": "source: t\n"}, {"object_name": "c.s.mv"}, meta={"area": "Sales"})
+    assert [s.split("`")[1] for s in statements if s.startswith("SET TAG")] == \
+        ["system.certification_status", "business_area", "citizenops_version"]
+    _, _, _, tags = _certify("dashboard", {"asset.json": "{}", "targets/prod/dashboard.lvdash.json": "{}"}, {"object_id": "o1"},
+                             meta={"area": "Sales"})
+    assert sorted(k for _, _, k in tags) == ["business_area", "citizenops_version", "system.certification_status"]
+
+
 def test_split_key():
     mod, name = split_key("genie_spaces/bricksstore_sales")
     assert mod.TYPE == "genie_space" and name == "bricksstore_sales"

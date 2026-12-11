@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Callable
 
 from databricks.sdk import WorkspaceClient
+from databricks.sdk.errors import Aborted, AlreadyExists
 
 from ..rules import Check, for_type
 from ..settings import Settings
@@ -35,6 +37,37 @@ class Ctx:
 
 def asset_key(folder: str, name: str) -> str:
     return f"{folder}/{name}"
+
+
+def certification_tags(meta: dict, version: int) -> dict[str, str]:
+    """The tags every asset type gets in production: the Unity Catalog certification, owner, area, approver, version."""
+    return {"system.certification_status": "certified", "business_owner": meta.get("owner_email") or "",
+            "business_area": meta.get("area") or "", "approved_by": meta.get("approved_by") or "",
+            "citizenops_version": str(version)}
+
+
+def tag_workspace_object(ctx: Ctx, entity_type: str, entity_id: str, tags: dict[str, str]) -> None:
+    """Workspace entity tag assignments (entity_type geniespaces or dashboards). There is no upsert, so a tag left by a
+    previous version is updated, and writes in a row on one object can come back ABORTED (concurrent modification)."""
+    base = "/api/2.0/entity-tag-assignments"
+
+    def call(method: str, path: str, body: dict, query: dict | None = None):
+        for attempt in range(5):
+            try:
+                return ctx.api(method, path, body=body, query=query)
+            except Aborted:
+                if attempt == 4:
+                    raise
+                time.sleep(1 + attempt)
+
+    for k, v in tags.items():
+        if not v:
+            continue
+        try:
+            call("POST", base, {"entity_type": entity_type, "entity_id": entity_id, "tag_key": k, "tag_value": v})
+        except AlreadyExists:
+            call("PATCH", f"{base}/{entity_type}/{entity_id}/tags/{k}", {"tag_value": v}, {"update_mask": "tag_value"})
+        ctx.log(f"$ tag {entity_type}/{entity_id} {k} = {v}")
 
 
 def object_info(ctx: Ctx, names: list[str]) -> dict[str, dict]:

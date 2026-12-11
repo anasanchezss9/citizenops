@@ -33,9 +33,9 @@ Genie One ready.
   production gets certification, owner, approver and version tags.
 - **For Genie One.** "Genie One ready" means that only the approved version, in production, is shared with
   consumers. The rules check that metric views and Genie spaces are described, that every metric view field has
-  synonyms, and that every source is certified or already in production. Metric views also get the
-  `system.certification_status` tag, which Genie One uses to prioritize the assets an organization vouches for. The
-  demo stops at certification in Unity Catalog; it doesn't show Genie One.
+  synonyms, and that every source is certified or already in production. The production metric view, Genie space or
+  dashboard also gets the `system.certification_status` tag, which Genie One uses to prioritize the assets an
+  organization vouches for. The demo stops at certification; it doesn't show Genie One.
 
 Everything in the demo is fictional: BricksStore is a made-up retailer and the data is synthetic.
 
@@ -127,8 +127,12 @@ DATABRICKS_CONFIG_PROFILE=<profile> .venv/bin/python scripts/demo_data.py
 DATABRICKS_CONFIG_PROFILE=<profile> .venv/bin/python scripts/demo_assets.py
 ```
 
-Grant the app's service principal read on the dev and source schemas and full rights on the state schema. Before
-presenting, `scripts/demo_reset.py` puts `mv_returns` back to the start (flawed in dev, never sent), and
+Grant the app's service principal read on the dev and source schemas and full rights on the state schema. The identity
+that runs production (the job owner or the CI service principal) needs the ASSIGN permission on the
+`system.certification_status` governed tag: metric views are tagged with `SET TAG`, Genie spaces and dashboards with
+the [workspace entity tag assignments API](https://docs.databricks.com/api/workspace/workspaceentitytagassignments).
+
+Before presenting, `scripts/demo_reset.py` puts `mv_returns` back to the start (flawed in dev, never sent), and
 `CITIZENOPS_APP=<app url> scripts/e2e.py jobs` runs the whole journey through the API: the flawed metric view, the AI
 fix, the approval, then the Genie space and the dashboard. `.venv/bin/python -m pytest tests` runs the unit tests.
 
@@ -180,8 +184,6 @@ deployed app and assembled with ffmpeg, with the scenes cut to the narration.
 - Hackathon prototype (Databricks Q4 2026 hackathon), not used in a production environment.
 - One workspace per installation; environments are catalogs, schemas and folders in that workspace.
 - Dashboards are exported with the app's service principal, so the app needs edit access to the dev folder.
-- Only metric views get the `system.certification_status` tag. Genie spaces and dashboards are shared with consumers
-  and listed in the app's certified catalog, without the tag.
 - The AI fix covers metric views; Genie benchmarks take minutes, so the accuracy rule is off by default.
 - The Azure DevOps and Jenkins pipelines are untested examples.
 - `src/citizenops/iq_scan/` is under the DB License of its source repository

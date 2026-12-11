@@ -11,7 +11,7 @@ import yaml
 from .. import render
 from ..rules import Check
 from ..sql import lit
-from .base import Ctx, ai_rules, asset_key, check_dependencies, short_error
+from .base import Ctx, ai_rules, asset_key, certification_tags, check_dependencies, short_error
 
 TYPE = "metric_view"
 FOLDER = "metric_views"
@@ -180,13 +180,11 @@ def certify(ctx: Ctx, name: str, files: dict[str, str], dep: dict, meta: dict, v
     fq = dep["object_name"]
     ctx.sql(f"GRANT SELECT ON TABLE {fq} TO `{s.consumers_group}`")
     ctx.log(f"$ GRANT SELECT ON TABLE {fq} TO `{s.consumers_group}`")
-    tags = {"`system.certification_status`": "certified", "business_owner": meta.get("owner_email", ""),
-            "business_area": meta.get("area", ""), "approved_by": meta.get("approved_by", ""),
-            "citizenops_version": str(version)}
+    tags = certification_tags(meta, version)
     for k, v in tags.items():
         if v:
-            ctx.sql(f"SET TAG ON TABLE {fq} {k} = `{v.replace('`', '')}`")
+            ctx.sql(f"SET TAG ON TABLE {fq} `{k}` = `{v.replace('`', '')}`")
             ctx.log(f"$ SET TAG ON TABLE {fq} {k} = {v}")
     y = yaml.safe_load(rendered(ctx, files, "prod")) or {}
     measures = [{"name": m["name"], "label": _label(m)} for m in y.get("measures") or []]
-    return {"tags": {k.strip("`"): v for k, v in tags.items()}, "measures": measures, "description": y.get("comment") or ""}
+    return {"tags": tags, "measures": measures, "description": y.get("comment") or ""}

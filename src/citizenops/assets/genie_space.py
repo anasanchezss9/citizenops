@@ -11,7 +11,7 @@ from .. import bundle, render
 from ..iq_scan import scoring
 from ..rules import Check
 from ..sql import lit
-from .base import Ctx, ai_rules, asset_key, check_dependencies, object_info
+from .base import Ctx, ai_rules, asset_key, certification_tags, check_dependencies, object_info, tag_workspace_object
 
 TYPE = "genie_space"
 FOLDER = "genie_spaces"
@@ -203,5 +203,7 @@ def certify(ctx: Ctx, name: str, files: dict[str, str], dep: dict, meta: dict, v
     ctx.api("PATCH", f"/api/2.0/permissions/genie/{dep['object_id']}", body={
         "access_control_list": [{"group_name": s.consumers_workspace_group, "permission_level": "CAN_RUN"}]})
     ctx.log(f"Granted CAN_RUN on Genie space {dep['object_id']} to {s.consumers_workspace_group}")
+    tags = certification_tags(meta, version)
+    tag_workspace_object(ctx, "geniespaces", dep["object_id"], tags)
     asset = json.loads(files["asset.json"])
-    return {"description": asset.get("description") or "", "sources": _sources(rendered(ctx, files, "prod"))}
+    return {"tags": tags, "description": asset.get("description") or "", "sources": _sources(rendered(ctx, files, "prod"))}
