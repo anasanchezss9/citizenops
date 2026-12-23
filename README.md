@@ -1,5 +1,7 @@
 # CitizenOps · CI/CD for business-built data products
 
+[Leia em português](README_pt.md)
+
 **One button, "Send to production", for the metric views, Genie spaces and AI/BI dashboards that business teams
 build themselves.** CitizenOps versions the asset in Git with the author's name, deploys it to staging with standard
 Databricks bundles, runs governance rules, asks a tech lead to approve in the app, and then publishes, certifies and
@@ -207,8 +209,9 @@ adapts the app: what runs inside the Databricks App, what it calls and with whic
 ![App architecture: the browser, sign-in, the app modules, the services they call and the stage runner](docs/img/app-architecture.svg)
 
 **Frontend.** `src/app/web/` is React 18 with htm, loaded from `vendor/`, so there is no build step: one `app.js` with
-hash routes, two style sheets and the DM Sans and DM Mono fonts. The labels come from `/api/i18n/<lang>`, in English, Portuguese
-or Spanish.
+hash routes, two style sheets and the DM Sans and DM Mono fonts. The labels come from `/api/i18n/<lang>`; the switch at
+the top of the sidebar offers English (the default) and Portuguese, and the catalogs in `src/citizenops/locales/` also
+have Spanish.
 
 | Screen | Route | What it shows |
 |---|---|---|
@@ -386,7 +389,9 @@ Nothing about BricksStore is in the code: the company lives in `src/citizenops.y
   production). Admins switch them on and off and add rules in plain language, checked by the LLM, in the app.
 - **Orchestrator.** Databricks Jobs or GitHub Actions, picked in the app, or Azure DevOps and Jenkins from the
   examples: see [Pipeline options](#pipeline-options-databricks-jobs-github-actions-or-any-ci).
-- **Language.** The app, the gate results and the pull request comments are in English, Portuguese or Spanish.
+- **Language.** The app opens in English and the switch offers Portuguese. The gate results, the pull request comments
+  and the LLM's answers (the AI fix and the plain-language rules) follow `language` in `citizenops.yml` (`en`, `pt` or
+  `es`), not the switch.
 
 ## How it was built with AI
 

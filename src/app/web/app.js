@@ -6,6 +6,7 @@ const html = htm.bind(React.createElement);
 const Ctx = createContext({});
 const go = (h) => { location.hash = h; };
 const LOCALE = { en: "en-US", pt: "pt-BR", es: "es-ES" };
+const UI_LANGS = ["en", "pt"];  // the switch at the top of the app: English (default) and Portuguese
 const TYPES = ["metric_view", "genie_space", "dashboard"];
 const ST = { IN_PROGRESS: "run", REJECTED: "fail", ERROR: "fail", AWAITING_APPROVAL: "warn", DECLINED: "fail", PUBLISHING: "run", CERTIFIED: "ok" };
 const ACTIVE = ["IN_PROGRESS", "PUBLISHING", "AWAITING_APPROVAL"];
@@ -69,7 +70,7 @@ function ruleFix(t, type, r) { if (r.fix && typeof r.fix === "object") return t(
 function App() {
   const [hash, setHash] = useState(location.hash || "#/assets");
   const [role, setRole] = useState(localStorage.getItem("role") || "analyst");
-  const [lang, setLang] = useState(localStorage.getItem("lang") || "");
+  const [lang, setLang] = useState(UI_LANGS.includes(localStorage.getItem("lang")) ? localStorage.getItem("lang") : "");
   const [cat, setCat] = useState(null);
   const [me, setMe] = useState(null);
   const [pend, setPend] = useState(0);
@@ -99,7 +100,7 @@ function App() {
     <div className="shell">
       <aside className="side">
         <div className="brand"><div className="mark"><${Icon} n="rocket" s=${21} /></div><div><b>CitizenOps</b><span>${me.company} · ${t("app.tagline")}</span></div></div>
-        <div className="lang" role="group" aria-label=${t("ui.language")}>${me.languages.map((l) => html`<button key=${l} className=${lang === l ? "on" : ""} onClick=${() => setLang(l)}>${l.toUpperCase()}</button>`)}</div>
+        <div className="lang" role="group" aria-label=${t("ui.language")}>${me.languages.filter((l) => UI_LANGS.includes(l)).map((l) => html`<button key=${l} className=${lang === l ? "on" : ""} onClick=${() => setLang(l)}>${l.toUpperCase()}</button>`)}</div>
         <nav className="nav">${nav.map(([id, k, ic]) => html`<a key=${id} href=${"#/" + id} className=${parts[0] === id ? "active" : ""}><${Icon} n=${ic} /> ${t(k)}${id === "approvals" && pend ? html`<span className="count">${pend}</span>` : null}</a>`)}</nav>
         ${demo ? html`<div className="role"><small>${t("ui.view_as")}</small><div className="opts">
           ${person("analyst", me.analyst, t("ui.analyst_sub"))}${person("techlead", me.techlead, t("ui.techlead_sub"))}</div></div>`
